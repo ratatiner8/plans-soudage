@@ -1,0 +1,176 @@
+/* ==================================================================
+   ATELIER SOUDURE – thème technique sombre (style CAO)
+   Les couleurs sont toutes dans :root pour pouvoir les changer d'un coup.
+   ================================================================== */
+:root {
+  --fond: #0b0f14;
+  --fond-grille: #121821;
+  --panneau: #131a23;
+  --panneau-2: #19222d;
+  --bord: #2a3542;
+  --texte: #e6edf3;
+  --texte-2: #9aa7b4;
+  --accent: #22d3ee;      /* cyan « écran CAO » */
+  --accent-2: #f59e0b;    /* ambre « arc » */
+  --danger: #f87171;
+  --rayon: 6px;
+  --mono: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texte);
+  background-color: var(--fond);
+  /* quadrillage léger de table à dessin */
+  background-image:
+    linear-gradient(var(--fond-grille) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fond-grille) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+
+/* ---------- En-tête et navigation ---------- */
+.entete {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding: .75rem clamp(1rem, 4vw, 2rem);
+  background: rgba(11, 15, 20, .95);
+  border-bottom: 1px solid var(--bord);
+}
+.marque { font-family: var(--mono); letter-spacing: .08em; font-size: 1rem; display: flex; align-items: center; gap: .5rem; }
+.marque b { color: var(--accent-2); }
+.marque-logo { color: var(--accent); font-size: 1.4rem; }
+
+.onglets { display: flex; flex-wrap: wrap; gap: .25rem; }
+.onglets a {
+  font-family: var(--mono); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--texte-2); text-decoration: none;
+  padding: .45rem .8rem; border: 1px solid transparent; border-radius: var(--rayon);
+}
+.onglets a:hover { color: var(--texte); border-color: var(--bord); }
+.onglets a.actif { color: var(--fond); background: var(--accent); }
+.onglets a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent-2); outline-offset: 2px;
+}
+
+/* ---------- Sections ---------- */
+main { max-width: 1200px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem) 3rem; }
+.section-titre { margin-bottom: 1.25rem; border-left: 3px solid var(--accent-2); padding-left: .9rem; }
+.section-titre h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.section-titre p { margin: .25rem 0 0; color: var(--texte-2); }
+
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
+.panneau, .carte {
+  background: var(--panneau); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 1rem;
+}
+
+/* ---------- Boutons FR/EN et mm/po ---------- */
+.bascules { display: flex; gap: .4rem; }
+.bascule {
+  font-family: var(--mono); font-size: .8rem; cursor: pointer;
+  color: var(--accent-2); background: transparent;
+  border: 1px solid rgba(245, 158, 11, .5); border-radius: var(--rayon); padding: .4rem .7rem;
+}
+.bascule:hover { background: var(--accent-2); color: var(--fond); }
+
+/* ---------- Filtre par catégorie ---------- */
+.filtres { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: .75rem; }
+.filtres label { font-family: var(--mono); font-size: .8rem; text-transform: uppercase; color: var(--texte-2); }
+.filtres select {
+  flex: 1 1 280px; max-width: 100%; min-width: 0;
+  font: inherit; font-size: .9rem; color: var(--texte); background: var(--panneau-2);
+  border: 1px solid var(--bord); border-radius: var(--rayon); padding: .5rem .7rem;
+}
+.filtres select:hover { border-color: var(--accent); }
+.vide { color: var(--texte-2); font-style: italic; }
+.compteur { font-family: var(--mono); font-size: .8rem; color: var(--texte-2); margin: 0 0 .75rem; }
+
+/* ---------- Carte d'exercice ---------- */
+.carte { display: flex; flex-direction: column; gap: .6rem; }
+.carte-haut { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.carte-id { font-family: var(--mono); font-size: .8rem; color: var(--accent); }
+.carte h3 { font-size: 1.05rem; }
+.carte p { margin: 0; color: var(--texte-2); font-size: .92rem; }
+.carte p.carte-cat { color: var(--accent); font-size: .8rem; margin-top: -.3rem; }
+
+.niveau { display: flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .75rem; color: var(--texte-2); }
+.niveau-barre { flex: 1; height: 6px; background: var(--panneau-2); border-radius: 3px; overflow: hidden; }
+.niveau-barre span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+.etiquettes { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; padding: 0; margin: 0; }
+.etiquettes li {
+  font-family: var(--mono); font-size: .72rem;
+  border: 1px solid var(--bord); border-radius: 4px; padding: .1rem .45rem; color: var(--texte-2);
+}
+.etiquettes li.proc { color: var(--accent-2); border-color: rgba(245, 158, 11, .4); }
+
+.bouton {
+  font: inherit; font-size: .9rem; cursor: pointer; margin-top: auto;
+  color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: var(--rayon); padding: .5rem .8rem;
+}
+.bouton:hover { background: var(--accent); color: var(--fond); }
+.bouton:disabled { color: var(--texte-2); border-color: var(--bord); cursor: not-allowed; background: transparent; }
+
+/* ---------- Symboles ---------- */
+.zone-interactive {
+  display: grid; place-items: center; min-height: 160px; margin-bottom: 1rem; padding: 1rem;
+  border: 1px dashed var(--bord); border-radius: var(--rayon);
+  font-family: var(--mono); font-size: .8rem; color: var(--texte-2); text-align: center;
+}
+.symbole-image { background: #fff; border-radius: 4px; width: 100%; height: auto; aspect-ratio: 300 / 160; }
+.carte ul.points { margin: 0; padding-left: 1.1rem; color: var(--texte-2); font-size: .9rem; }
+
+/* ---------- Calculateur ---------- */
+.calc { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.calc label { display: flex; flex-direction: column; gap: .35rem; font-size: .85rem; color: var(--texte-2); flex: 1 1 200px; }
+.calc select, .calc input {
+  font: inherit; color: var(--texte); background: var(--panneau-2);
+  border: 1px solid var(--bord); border-radius: var(--rayon); padding: .55rem .7rem;
+}
+.resultat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 1rem; }
+.mesure { border-left: 2px solid var(--accent); padding-left: .75rem; }
+.mesure small { display: block; font-family: var(--mono); font-size: .72rem; color: var(--texte-2); text-transform: uppercase; }
+.mesure strong { font-family: var(--mono); font-size: 1.5rem; color: var(--texte); }
+.mesure.texte strong { font-size: 1rem; font-family: var(--sans); }
+.avertissement { color: var(--accent-2); font-size: .85rem; margin-top: 1rem; }
+
+/* ---------- Aide-mémoire ---------- */
+.fiche h3 { font-size: 1rem; color: var(--accent); margin-bottom: .5rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: .03em; }
+.fiche dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .4rem .9rem; font-size: .9rem; }
+.fiche dt { font-family: var(--mono); color: var(--accent-2); }
+.fiche dd { margin: 0; color: var(--texte-2); }
+
+/* ---------- Modale ---------- */
+.modale {
+  width: min(96vw, 1100px); max-height: 92vh; padding: 0;
+  color: var(--texte); background: var(--panneau); border: 1px solid var(--bord); border-radius: var(--rayon);
+}
+.modale::backdrop { background: rgba(0, 0, 0, .75); }
+.modale-entete {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .75rem 1rem; border-bottom: 1px solid var(--bord);
+}
+.modale-entete h2 { font-size: 1rem; font-family: var(--mono); }
+.modale-entete div { display: flex; align-items: center; gap: 1rem; font-size: .85rem; }
+#modale-fermer { font: inherit; font-size: 1.1rem; cursor: pointer; color: var(--texte); background: none; border: 1px solid var(--bord); border-radius: var(--rayon); padding: .2rem .6rem; }
+.modale-corps { padding: 1rem; overflow: auto; max-height: calc(92vh - 60px); }
+.modale-corps img { display: block; width: 100%; height: auto; background: #fff; border-radius: 4px; }
+
+.pied { text-align: center; color: var(--texte-2); font-size: .8rem; padding: 1.5rem 1rem 2rem; border-top: 1px solid var(--bord); }
+
+@media (max-width: 600px) {
+  .fiche dl { grid-template-columns: 1fr; gap: .1rem; }
+  .fiche dd { margin-bottom: .5rem; }
+}

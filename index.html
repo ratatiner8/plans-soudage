@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Soudure – exercices, symboles et paramètres</title>
+  <meta name="description" content="Banque d'exercices d'assemblage, lecture de symboles de soudage, calculateur de paramètres et aide-mémoire.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="marque">
+      <span class="marque-logo" aria-hidden="true">⌁</span>
+      <span>ATELIER<b>SOUDURE</b></span>
+    </div>
+    <nav class="onglets" aria-label="Sections">
+      <a href="#exercices" data-section="exercices" data-i18n="nav.exercices">Exercices</a>
+      <a href="#symboles" data-section="symboles" data-i18n="nav.symboles">Symboles</a>
+      <a href="#calculateur" data-section="calculateur" data-i18n="nav.calculateur">Calculateur</a>
+      <a href="#aide-memoire" data-section="aide-memoire" data-i18n="nav.aide">Aide-mémoire</a>
+    </nav>
+    <div class="bascules">
+      <button type="button" class="bascule" id="bascule-unite">mm</button>
+      <button type="button" class="bascule" id="bascule-langue">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ EXERCICES ============ -->
+    <section id="exercices" class="section">
+      <div class="section-titre">
+        <h1 data-i18n="ex.titre">Exercices d'assemblage</h1>
+        <p data-i18n="ex.sous">Classés du plus simple (en haut) au plus complexe (en bas).</p>
+      </div>
+      <div class="filtres">
+        <label for="filtre-categorie" data-i18n="ex.filtre">Catégorie</label>
+        <select id="filtre-categorie"></select>
+      </div>
+      <p class="compteur" id="compteur"></p>
+      <div class="grille" id="liste-exercices"></div>
+    </section>
+
+    <!-- ============ SYMBOLES ============ -->
+    <section id="symboles" class="section" hidden>
+      <div class="section-titre">
+        <h1 data-i18n="sym.titre">Lecture de symboles de soudage</h1>
+        <p data-i18n="sym.sous">Normes CSA W59 / AWS A2.4.</p>
+      </div>
+      <div class="zone-interactive" id="zone-symbole-interactif">
+        <span data-i18n="sym.zone">ZONE RÉSERVÉE</span>
+      </div>
+      <div class="grille" id="liste-symboles"></div>
+    </section>
+
+    <!-- ============ CALCULATEUR ============ -->
+    <section id="calculateur" class="section" hidden>
+      <div class="section-titre">
+        <h1 data-i18n="calc.titre">Calculateur de paramètres</h1>
+        <p data-i18n="calc.sous">Plage de départ pour régler la machine.</p>
+      </div>
+      <form class="panneau calc" id="form-calcul">
+        <label><span data-i18n="calc.procede">Procédé</span>
+          <select id="calc-procede"></select>
+        </label>
+        <label><span id="calc-epaisseur-libelle">Épaisseur du métal (mm)</span>
+          <input id="calc-epaisseur" type="text" value="6" inputmode="decimal" autocomplete="off">
+        </label>
+      </form>
+      <div class="panneau resultat" id="calc-resultat" aria-live="polite"></div>
+      <p class="avertissement" data-i18n="calc.avert">Valeurs indicatives seulement.</p>
+    </section>
+
+    <!-- ============ AIDE-MÉMOIRE ============ -->
+    <section id="aide-memoire" class="section" hidden>
+      <div class="section-titre">
+        <h1 data-i18n="aide.titre">Aide-mémoire</h1>
+        <p data-i18n="aide.sous">Fiches rapides : positions, polarités, joints.</p>
+      </div>
+      <div class="grille fiches" id="liste-fiches"></div>
+    </section>
+  </main>
+
+  <!-- Fenêtre modale : plan SVG en grand format -->
+  <dialog id="modale" class="modale">
+    <div class="modale-entete">
+      <h2 id="modale-titre">Plan</h2>
+      <div>
+        <a id="modale-ouvrir" href="#" target="_blank" rel="noopener" data-i18n="modale.ouvrir">Ouvrir seul ↗</a>
+        <button type="button" id="modale-fermer" aria-label="Fermer">✕</button>
+      </div>
+    </div>
+    <div class="modale-corps"><img id="modale-image" src="" alt=""></div>
+  </dialog>
+
+  <footer class="pied" data-i18n="pied">Atelier Soudure · contenu éducatif.</footer>
+
+  <!-- Textes et données (simples fichiers JS : fonctionne aussi en ouvrant index.html directement) -->
+  <script src="i18n.js"></script>
+  <script src="data/categories.js"></script>
+  <script src="data/exercices.js"></script>
+  <script src="data/symboles.js"></script>
+  <script src="data/parametres.js"></script>
+  <script src="data/aide_memoire.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
