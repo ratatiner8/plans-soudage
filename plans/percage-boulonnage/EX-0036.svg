@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" font-family="Arial, Helvetica, sans-serif">
+  <title>EX-0036 – Lamages pour vis à tête cylindrique M10</title>
+  <defs>
+    <pattern id="hachure" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="hachure2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="quadrille" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0,0 L0,5 M0,0 L5,0" stroke="#777" stroke-width="0.6"/>
+    </pattern>
+    <marker id="fl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="fs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="pt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="420" height="297" fill="#fff"/>
+  <rect x="8" y="8" width="404" height="281" fill="none" stroke="#111" stroke-width="1.2"/>
+  <text x="20" y="30" font-size="12" font-weight="bold">VUE DE DESSUS (non à l'échelle)</text>
+
+  <path d="M146,82 L308,82 L308,190 L146,190 L146,82 Z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="173" cy="109" r="12.2" fill="#fff" stroke="#111" stroke-width="1"/>
+  <circle cx="173" cy="109" r="7.4" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <line x1="156.9" y1="109" x2="189.2" y2="109" stroke="#111" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+  <line x1="173" y1="92.9" x2="173" y2="125.2" stroke="#111" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+  <circle cx="281" cy="109" r="12.2" fill="#fff" stroke="#111" stroke-width="1"/>
+  <circle cx="281" cy="109" r="7.4" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <line x1="264.9" y1="109" x2="297.2" y2="109" stroke="#111" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+  <line x1="281" y1="92.9" x2="281" y2="125.2" stroke="#111" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+  <text x="296.2" y="99.6" font-size="9">Ø11, lamage Ø18 × 11</text>
+  <circle cx="173" cy="163" r="12.2" fill="#fff" stroke="#111" stroke-width="1"/>
+  <circle cx="173" cy="163" r="7.4" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <line x1="156.9" y1="163" x2="189.2" y2="163" stroke="#111" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+  <line x1="173" y1="146.9" x2="173" y2="179.2" stroke="#111" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+  <circle cx="281" cy="163" r="12.2" fill="#fff" stroke="#111" stroke-width="1"/>
+  <circle cx="281" cy="163" r="7.4" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <line x1="264.9" y1="163" x2="297.2" y2="163" stroke="#111" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+  <line x1="281" y1="146.9" x2="281" y2="179.2" stroke="#111" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+  <line x1="146" y1="107" x2="146" y2="57" stroke="#111" stroke-width="0.6"/>
+  <line x1="173" y1="107" x2="173" y2="57" stroke="#111" stroke-width="0.6"/>
+  <line x1="146" y1="60" x2="173" y2="60" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="159.5" y="57" font-size="9" text-anchor="middle">20 [13/16 po]</text>
+  <line x1="146" y1="107" x2="146" y2="43" stroke="#111" stroke-width="0.6"/>
+  <line x1="281" y1="107" x2="281" y2="43" stroke="#111" stroke-width="0.6"/>
+  <line x1="146" y1="46" x2="281" y2="46" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="213.5" y="43" font-size="9" text-anchor="middle">100 [3 15/16 po]</text>
+  <line x1="146" y1="192" x2="146" y2="215" stroke="#111" stroke-width="0.6"/>
+  <line x1="308" y1="192" x2="308" y2="215" stroke="#111" stroke-width="0.6"/>
+  <line x1="146" y1="212" x2="308" y2="212" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="227" y="209" font-size="9" text-anchor="middle">120 [4 3/4 po]</text>
+  <line x1="144" y1="82" x2="121" y2="82" stroke="#111" stroke-width="0.6"/>
+  <line x1="171" y1="109" x2="121" y2="109" stroke="#111" stroke-width="0.6"/>
+  <line x1="124" y1="82" x2="124" y2="109" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="121" y="95.5" font-size="9" text-anchor="middle" transform="rotate(-90 121 95.5)">20 [13/16 po]</text>
+  <line x1="144" y1="82" x2="107" y2="82" stroke="#111" stroke-width="0.6"/>
+  <line x1="171" y1="163" x2="107" y2="163" stroke="#111" stroke-width="0.6"/>
+  <line x1="110" y1="82" x2="110" y2="163" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="107" y="122.5" font-size="9" text-anchor="middle" transform="rotate(-90 107 122.5)">60 [2 3/8 po]</text>
+
+  <!-- Notes -->
+  <text x="20" y="226" font-size="9">• Plaque : 120 × 80 × 20 mm</text>
+  <text x="20" y="239" font-size="9">   [≈ 4 3/4 × 3 1/4 × 13/16 po]</text>
+  <text x="20" y="252" font-size="9">• 4 vis CHC M10</text>
+  <text x="20" y="265" font-size="9">• Q : pourquoi 11 mm de profondeur ?</text>
+
+  <!-- Cartouche -->
+  <g font-size="9">
+    <rect x="230" y="236" width="182" height="53" fill="#fff" stroke="#111"/>
+    <line x1="230" y1="254" x2="412" y2="254" stroke="#111"/>
+    <line x1="230" y1="271" x2="412" y2="271" stroke="#111"/>
+    <text x="236" y="249" font-weight="bold">EX-0036 · Lamages M10</text>
+    <text x="236" y="266">Outils : Perceuse à colonne, Fraise à lamer</text>
+    <text x="236" y="284">Cotes : mm [po] · Niveau : 4/4</text>
+  </g>
+</svg>

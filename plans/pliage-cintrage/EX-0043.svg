@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" font-family="Arial, Helvetica, sans-serif">
+  <title>EX-0043 – Fer plat plié à froid à l'étau</title>
+  <defs>
+    <pattern id="hachure" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="hachure2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="quadrille" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0,0 L0,5 M0,0 L5,0" stroke="#777" stroke-width="0.6"/>
+    </pattern>
+    <marker id="fl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="fs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="pt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="420" height="297" fill="#fff"/>
+  <rect x="8" y="8" width="404" height="281" fill="none" stroke="#111" stroke-width="1.2"/>
+  <text x="20" y="30" font-size="12" font-weight="bold">PROFIL PLIÉ (non à l'échelle)</text>
+
+  <path d="M181,146 L224.7,146 A4.3,4.3 0 0 0 229,141.7 L229,74" fill="none" stroke="#111" stroke-width="5.9" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M181,146 L224.7,146 A4.3,4.3 0 0 0 229,141.7 L229,74" fill="none" stroke="#bbb" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="butt"/>
+  <line x1="181" y1="148" x2="181" y2="165" stroke="#111" stroke-width="0.6"/>
+  <line x1="229" y1="148" x2="229" y2="165" stroke="#111" stroke-width="0.6"/>
+  <line x1="181" y1="162" x2="229" y2="162" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="205" y="170" font-size="9" text-anchor="middle" dominant-baseline="middle" transform="rotate(0 205 170)">100 [3 15/16 po]</text>
+  <line x1="231" y1="146" x2="248" y2="146" stroke="#111" stroke-width="0.6"/>
+  <line x1="231" y1="74" x2="248" y2="74" stroke="#111" stroke-width="0.6"/>
+  <line x1="245" y1="146" x2="245" y2="74" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="253" y="110" font-size="9" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 253 110)">150 [5 7/8 po]</text>
+  <rect x="80" y="194" width="280" height="7" fill="#ddd" stroke="#111" stroke-width="1"/>
+  <line x1="190.7" y1="190" x2="190.7" y2="205" stroke="#111" stroke-width="0.7" stroke-dasharray="6 3"/>
+  <text x="76" y="201" font-size="9" text-anchor="end">développé :</text>
+  <text x="220" y="213" font-size="10" text-anchor="middle" font-weight="bold">longueur développée = ?</text>
+
+  <!-- Notes -->
+  <text x="20" y="226" font-size="9">• Tôle : ép. 6 mm [1/4 po], R int. 6</text>
+  <text x="20" y="239" font-size="9">• Cotes extérieures · facteur K = 0,33</text>
+  <text x="20" y="252" font-size="9">• Fer plat 40 × 6 [1 1/2 × 1/4 po]</text>
+  <text x="20" y="265" font-size="9">• Q : longueur à couper ?</text>
+
+  <!-- Cartouche -->
+  <g font-size="9">
+    <rect x="230" y="236" width="182" height="53" fill="#fff" stroke="#111"/>
+    <line x1="230" y1="254" x2="412" y2="254" stroke="#111"/>
+    <line x1="230" y1="271" x2="412" y2="271" stroke="#111"/>
+    <text x="236" y="249" font-weight="bold">EX-0043 · Fer plat plié à l'étau</text>
+    <text x="236" y="266">Outils : Étau, Marteau, Équerre</text>
+    <text x="236" y="284">Cotes : mm [po] · Niveau : 1/4</text>
+  </g>
+</svg>

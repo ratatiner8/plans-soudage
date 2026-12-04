@@ -47,9 +47,10 @@ for (const e of exercices) {
   if (!estTexte(e.description)) err(id, "description {fr, en} manquante");
   if (!Array.isArray(e.categories) || !e.categories.length) err(id, "categories manquantes");
   else for (const c of e.categories) if (!CATS.has(c)) err(id, `catégorie inconnue « ${c} »`);
-  if (!Number.isInteger(e.difficulte) || e.difficulte < 1 || e.difficulte > 10) err(id, "difficulte doit être un entier de 1 à 10");
+  if (!Number.isInteger(e.difficulte) || e.difficulte < 1 || e.difficulte > 4) err(id, "difficulte doit être un entier de 1 à 4");
   for (const champ of ["materiau", "joint", "reponse"]) if (e[champ] != null && !estTexte(e[champ])) err(id, `${champ} doit être {fr, en}`);
-  for (const champ of ["objectifs", "criteres"]) for (const x of e[champ] || []) if (!estTexte(x)) err(id, `${champ} : chaque ligne doit être {fr, en}`);
+  if (e.position != null && typeof e.position !== "string" && !estTexte(e.position)) err(id, "position doit être un texte ou {fr, en}");
+  for (const champ of ["objectifs", "criteres", "outils"]) for (const x of e[champ] || []) if (!estTexte(x)) err(id, `${champ} : chaque ligne doit être {fr, en}`);
   if (e.modele && !MODELES[e.modele.type]) err(id, `modèle inconnu « ${e.modele.type} »`);
   if (e.modele && !e.court) err(id, "« court » manquant (titre court du cartouche)");
 }
@@ -75,7 +76,7 @@ if (erreurs.length) {
 }
 
 // ---- 4. Fichier de données du site ----
-const ORDRE = ["id", "titre", "categories", "difficulte", "procedes", "position", "materiau",
+const ORDRE = ["id", "titre", "categories", "difficulte", "procedes", "outils", "position", "materiau",
   "epaisseur_mm", "joint", "norme", "duree_min", "plan", "description", "objectifs", "criteres", "reponse"];
 const propre = exercices
   .sort((a, b) => a.difficulte - b.difficulte || a.id.localeCompare(b.id))
@@ -92,3 +93,17 @@ const entete = `/* =============================================================
 fs.writeFileSync(path.join(RACINE, "data/exercices.js"), entete + "window.EXERCICES = " + JSON.stringify(propre, null, 2) + ";\n");
 
 console.log(`✅ ${propre.length} exercices (${fichiers.length} lot(s)), ${plansEcrits.length} plans dessinés.`);
+
+// ---- 5. Rapport : exercices par catégorie principale et par niveau (cible : 5 par niveau) ----
+const parCat = {};
+for (const e of propre) {
+  const c = e.categories[0];
+  parCat[c] = parCat[c] || [0, 0, 0, 0];
+  parCat[c][e.difficulte - 1]++;
+}
+console.log("\nCatégorie principale            niv1 niv2 niv3 niv4  total");
+for (const [c, n] of Object.entries(parCat).sort()) {
+  const tot = n.reduce((a, b) => a + b, 0);
+  const ok = tot === 20 && n.every((x) => x === 5) ? "  ✔ complet" : "";
+  console.log(`${c.padEnd(32)}${n.map((x) => String(x).padStart(4)).join(" ")}  ${String(tot).padStart(5)}${ok}`);
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" font-family="Arial, Helvetica, sans-serif">
+  <title>EX-0068 – Coupes en angle sur tube carré</title>
+  <defs>
+    <pattern id="hachure" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="hachure2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="quadrille" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0,0 L0,5 M0,0 L5,0" stroke="#777" stroke-width="0.6"/>
+    </pattern>
+    <marker id="fl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="fs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="pt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="420" height="297" fill="#fff"/>
+  <rect x="8" y="8" width="404" height="281" fill="none" stroke="#111" stroke-width="1.2"/>
+  <text x="20" y="30" font-size="12" font-weight="bold">VUE DE DESSUS (non à l'échelle)</text>
+
+  <path d="M80,113 L340,113 L314,139 L80,139 L80,113 Z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+  <line x1="80" y1="114.6" x2="338.4" y2="114.6" stroke="#111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <line x1="80" y1="137.4" x2="315.6" y2="137.4" stroke="#111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <line x1="80" y1="111" x2="80" y2="88" stroke="#111" stroke-width="0.6"/>
+  <line x1="340" y1="111" x2="340" y2="88" stroke="#111" stroke-width="0.6"/>
+  <line x1="80" y1="91" x2="340" y2="91" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="210" y="88" font-size="9" text-anchor="middle">500 [19 11/16 po]</text>
+  <line x1="80" y1="141" x2="80" y2="164" stroke="#111" stroke-width="0.6"/>
+  <line x1="314" y1="141" x2="314" y2="164" stroke="#111" stroke-width="0.6"/>
+  <line x1="80" y1="161" x2="314" y2="161" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="197" y="158" font-size="9" text-anchor="middle">pointe courte ?</text>
+  <line x1="78" y1="113" x2="55" y2="113" stroke="#111" stroke-width="0.6"/>
+  <line x1="78" y1="139" x2="55" y2="139" stroke="#111" stroke-width="0.6"/>
+  <line x1="58" y1="113" x2="58" y2="139" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="55" y="126" font-size="9" text-anchor="middle" transform="rotate(-90 55 126)">50 [1 15/16 po]</text>
+  <text x="323.4" y="124.4" font-size="9" text-anchor="middle">45°</text>
+
+  <!-- Notes -->
+  <text x="20" y="226" font-size="9">• Tube carré 50 × 50 × 3 [2 × 2 × 1/8 po]</text>
+  <text x="20" y="239" font-size="9">• Q1 : pointe courte à 45° ?</text>
+  <text x="20" y="252" font-size="9">• Q2 : et pour une coupe à 30° ?</text>
+
+  <!-- Cartouche -->
+  <g font-size="9">
+    <rect x="230" y="236" width="182" height="53" fill="#fff" stroke="#111"/>
+    <line x1="230" y1="254" x2="412" y2="254" stroke="#111"/>
+    <line x1="230" y1="271" x2="412" y2="271" stroke="#111"/>
+    <text x="236" y="249" font-weight="bold">EX-0068 · Coupes sur tube carré</text>
+    <text x="236" y="266">Outils : Tronçonneuse à disque</text>
+    <text x="236" y="284">Cotes : mm [po] · Niveau : 2/4</text>
+  </g>
+</svg>

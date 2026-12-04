@@ -37,7 +37,7 @@ module.exports = [
     id: "EX-0007",
     titre: { fr: "Lecture de symbole – soudure tout autour", en: "Symbol reading – weld all around" },
     court: "Filet tout autour",
-    categories: LECTURE, difficulte: 2, norme: "CSA W59", duree_min: 5,
+    categories: LECTURE, difficulte: 1, norme: "CSA W59", duree_min: 5,
     description: {
       fr: "Que signifie le petit cercle à la jonction de la flèche et de la ligne de référence ?",
       en: "What does the small circle where the arrow meets the reference line mean?"
@@ -55,7 +55,7 @@ module.exports = [
     id: "EX-0008",
     titre: { fr: "Lecture de symbole – soudure de chantier", en: "Symbol reading – field weld" },
     court: "Soudure de chantier",
-    categories: LECTURE, difficulte: 2, norme: "CSA W59", duree_min: 5,
+    categories: LECTURE, difficulte: 1, norme: "CSA W59", duree_min: 5,
     description: {
       fr: "Que signifie le drapeau à la jonction ? Où cette soudure sera-t-elle faite ?",
       en: "What does the flag at the junction mean? Where will this weld be made?"
@@ -73,7 +73,7 @@ module.exports = [
     id: "EX-0009",
     titre: { fr: "Lecture de symbole – filet intermittent", en: "Symbol reading – intermittent fillet" },
     court: "Filet intermittent",
-    categories: LECTURE, difficulte: 3, norme: "CSA W59", duree_min: 10,
+    categories: LECTURE, difficulte: 2, norme: "CSA W59", duree_min: 10,
     description: {
       fr: "Les chiffres « 50-150 » à droite du triangle : que veulent-ils dire ? Dessine les cordons sur une pièce de 600 mm.",
       en: "What do the numbers \"50-150\" to the right of the triangle mean? Sketch the welds on a 600 mm part."
@@ -94,7 +94,7 @@ module.exports = [
     id: "EX-0010",
     titre: { fr: "Lecture de symbole – queue et procédé", en: "Symbol reading – tail and process" },
     court: "Queue et procédé",
-    categories: LECTURE, difficulte: 3, norme: "CSA W59", duree_min: 5,
+    categories: LECTURE, difficulte: 2, norme: "CSA W59", duree_min: 5,
     description: {
       fr: "Lis tout le symbole, y compris l'inscription dans la queue (la fourche au bout de la ligne).",
       en: "Read the whole symbol, including the note in the tail (the fork at the end of the line)."
@@ -158,7 +158,7 @@ module.exports = [
     id: "EX-0013",
     titre: { fr: "Joint à recouvrement 2F – GMAW", en: "Lap joint 2F – GMAW" },
     court: "Recouvrement 2F",
-    categories: GMAW, difficulte: 2, procedes: ["GMAW"], position: "2F",
+    categories: GMAW, difficulte: 1, procedes: ["GMAW"], position: "2F",
     materiau: ACIER, epaisseur_mm: 6, joint: J_REC, duree_min: 30,
     description: {
       fr: "Deux plaques qui se chevauchent de 25 mm ; filet de 6 mm sur le bord de la plaque du dessus.",
@@ -178,7 +178,7 @@ module.exports = [
     id: "EX-0014",
     titre: { fr: "Joint d'angle extérieur – GMAW", en: "Outside corner joint – GMAW" },
     court: "Angle extérieur",
-    categories: GMAW, difficulte: 2, procedes: ["GMAW"], position: PLAT,
+    categories: GMAW, difficulte: 1, procedes: ["GMAW"], position: PLAT,
     materiau: ACIER, epaisseur_mm: 3, joint: { fr: "D'angle (coin)", en: "Corner joint" }, duree_min: 30,
     description: {
       fr: "Deux tôles de 3 mm assemblées en coin ouvert ; remplir le coin extérieur en une passe, à plat.",
@@ -198,7 +198,7 @@ module.exports = [
     id: "EX-0015",
     titre: { fr: "Bout à bout bords droits 1G – GMAW", en: "Square-groove butt joint 1G – GMAW" },
     court: "Bords droits 1G",
-    categories: GMAW, difficulte: 3, procedes: ["GMAW"], position: "1G",
+    categories: GMAW, difficulte: 2, procedes: ["GMAW"], position: "1G",
     materiau: ACIER, epaisseur_mm: 3, joint: J_BAB, duree_min: 40,
     description: {
       fr: "Deux tôles de 3 mm sans chanfrein, écartement de 2 mm ; pénétration complète en une passe.",
@@ -218,7 +218,7 @@ module.exports = [
     id: "EX-0016",
     titre: { fr: "Joint en T double filet multipasse 2F – GMAW", en: "Double-fillet multipass T-joint 2F – GMAW" },
     court: "Double filet 2F",
-    categories: GMAW, difficulte: 4, procedes: ["GMAW"], position: "2F",
+    categories: GMAW, difficulte: 2, procedes: ["GMAW"], position: "2F",
     materiau: ACIER, epaisseur_mm: 10, joint: J_T, duree_min: 60,
     description: {
       fr: "Filet de 8 mm des deux côtés de l'âme, en 3 passes par côté. Contrôler la déformation en alternant les côtés.",
@@ -242,7 +242,7 @@ module.exports = [
     id: "EX-0017",
     titre: { fr: "Cordons droits sur plaque (SMAW E7018)", en: "Stringer beads on plate (SMAW E7018)" },
     court: "Cordons E7018",
-    categories: SMAW, difficulte: 2, procedes: ["SMAW"], position: PLAT,
+    categories: SMAW, difficulte: 1, procedes: ["SMAW"], position: PLAT,
     materiau: ACIER, epaisseur_mm: 10, duree_min: 40,
     description: {
       fr: "Amorcer l'arc et déposer 5 cordons droits avec une électrode E7018 de 3,2 mm [1/8 po].",
@@ -263,7 +263,7 @@ module.exports = [
     id: "EX-0018",
     titre: { fr: "Joint en T 2F – SMAW E7018", en: "T-joint 2F – SMAW E7018" },
     court: "Joint en T 2F E7018",
-    categories: SMAW, difficulte: 3, procedes: ["SMAW"], position: "2F",
+    categories: SMAW, difficulte: 2, procedes: ["SMAW"], position: "2F",
     materiau: ACIER, epaisseur_mm: 6, joint: J_T, duree_min: 40,
     description: {
       fr: "Filet de 6 mm en une passe, à l'électrode E7018 de 3,2 mm [1/8 po], position horizontale.",
@@ -283,7 +283,7 @@ module.exports = [
     id: "EX-0019",
     titre: { fr: "Joint à recouvrement 2F multipasse – SMAW E7018", en: "Multipass lap joint 2F – SMAW E7018" },
     court: "Recouvrement 2F E7018",
-    categories: SMAW, difficulte: 3, procedes: ["SMAW"], position: "2F",
+    categories: SMAW, difficulte: 2, procedes: ["SMAW"], position: "2F",
     materiau: ACIER, epaisseur_mm: 10, joint: J_REC, duree_min: 50,
     description: {
       fr: "Plaques de 10 mm qui se chevauchent de 40 mm ; filet de 8 mm en 2 passes sur le bord du dessus.",
@@ -304,7 +304,7 @@ module.exports = [
     id: "EX-0020",
     titre: { fr: "Bout à bout chanfrein en V 2G – SMAW", en: "V-groove butt joint 2G – SMAW" },
     court: "Bout à bout V 2G",
-    categories: SMAW, difficulte: 5, procedes: ["SMAW"], position: "2G",
+    categories: SMAW, difficulte: 3, procedes: ["SMAW"], position: "2G",
     materiau: ACIER, epaisseur_mm: 10, joint: J_BAB, duree_min: 90,
     description: {
       fr: "Même préparation que EX-0001, mais le joint est horizontal sur une paroi verticale. Passes empilées de bas en haut.",

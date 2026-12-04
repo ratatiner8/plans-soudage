@@ -4,26 +4,35 @@
     <pattern id="hachure" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
     </pattern>
+    <pattern id="hachure2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="quadrille" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0,0 L0,5 M0,0 L5,0" stroke="#777" stroke-width="0.6"/>
+    </pattern>
     <marker id="fl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
     </marker>
     <marker id="fs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
     </marker>
+    <marker id="pt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#111"/>
+    </marker>
   </defs>
   <rect width="420" height="297" fill="#fff"/>
   <rect x="8" y="8" width="404" height="281" fill="none" stroke="#111" stroke-width="1.2"/>
   <text x="20" y="30" font-size="12" font-weight="bold">LECTURE DE SYMBOLE – CSA W59 (non à l'échelle)</text>
 
-  <polygon points="120,150 340,150 340,176 120,176" fill="url(#hachure)" stroke="#111" stroke-width="1.5"/>
-  <polygon points="218,55 244,55 244,150 218,150" fill="url(#hachure)" stroke="#111" stroke-width="1.5"/>
+  <polygon points="120,150 340,150 340,176 120,176" fill="url(#hachure)" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="218,55 244,55 244,150 218,150" fill="url(#hachure)" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
   <text x="170" y="140" font-size="9" text-anchor="middle">côté flèche</text>
   <text x="292" y="140" font-size="9" text-anchor="middle">autre côté</text>
   <line x1="75" y1="100" x2="195" y2="100" stroke="#111" stroke-width="1.2"/>
   <line x1="195" y1="100" x2="214" y2="146" stroke="#111" stroke-width="1" marker-end="url(#fs)"/>
-  <polygon points="115,100 115,112 127,100" fill="none" stroke="#111" stroke-width="1.2"/>
+  <polygon points="115,100 115,112 127,100" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
   <text x="111" y="111" font-size="11" text-anchor="end">8</text>
-  <polygon points="115,100 115,88 127,100" fill="none" stroke="#111" stroke-width="1.2"/>
+  <polygon points="115,100 115,88 127,100" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
   <text x="111" y="97" font-size="11" text-anchor="end">8</text>
   <line x1="75" y1="100" x2="65" y2="92" stroke="#111" stroke-width="1.2"/>
   <line x1="75" y1="100" x2="65" y2="108" stroke="#111" stroke-width="1.2"/>
@@ -35,11 +44,11 @@
 
   <!-- Cartouche -->
   <g font-size="9">
-    <rect x="230" y="236" width="182" height="53" fill="none" stroke="#111"/>
+    <rect x="230" y="236" width="182" height="53" fill="#fff" stroke="#111"/>
     <line x1="230" y1="254" x2="412" y2="254" stroke="#111"/>
     <line x1="230" y1="271" x2="412" y2="271" stroke="#111"/>
     <text x="236" y="249" font-weight="bold">EX-0010 · Queue et procédé</text>
     <text x="236" y="266">Norme : CSA W59 · Lecture de plan</text>
-    <text x="236" y="284">Cotes : mm [po] · Difficulté : 3/10</text>
+    <text x="236" y="284">Cotes : mm [po] · Niveau : 2/4</text>
   </g>
 </svg>

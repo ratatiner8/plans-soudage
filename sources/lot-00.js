@@ -9,7 +9,7 @@ module.exports = [
     titre: { fr: "Bout à bout – chanfrein en V 60°", en: "Butt joint – 60° V-groove" },
     court: "Bout à bout V 60°",
     categories: ["smaw-plat-horizontal", "assemblages-simples"],
-    difficulte: 4, procedes: ["SMAW"], position: "1G", materiau: ACIER, epaisseur_mm: 10,
+    difficulte: 2, procedes: ["SMAW"], position: "1G", materiau: ACIER, epaisseur_mm: 10,
     joint: { fr: "Bout à bout", en: "Butt joint" }, duree_min: 60,
     description: {
       fr: "Assembler deux plaques chanfreinées à 30° chacune, talon de 2 mm, écartement de 3 mm, en plusieurs passes.",
@@ -32,7 +32,7 @@ module.exports = [
     titre: { fr: "Joint en T – filet simple face", en: "T-joint – single-sided fillet" },
     court: "Joint en T, filet 6",
     categories: ["gmaw-plat-horizontal", "assemblages-simples"],
-    difficulte: 2, procedes: ["GMAW", "SMAW"], position: "2F", materiau: ACIER, epaisseur_mm: 6,
+    difficulte: 1, procedes: ["GMAW", "SMAW"], position: "2F", materiau: ACIER, epaisseur_mm: 6,
     joint: { fr: "En T", en: "T-joint" }, duree_min: 30,
     description: {
       fr: "Souder une âme verticale sur une semelle avec un filet de 6 mm, en position horizontale.",
@@ -53,7 +53,7 @@ module.exports = [
     id: "EX-0003",
     titre: { fr: "Tuyau 6G – racine et remplissage (exemple, plan à venir)", en: "6G pipe – root and fill (sample, drawing to come)" },
     categories: ["gtaw-toutes-positions"],
-    difficulte: 9, procedes: ["GTAW", "SMAW"], position: "6G",
+    difficulte: 4, procedes: ["GTAW", "SMAW"], position: "6G",
     materiau: { fr: "Acier au carbone, tuyau NPS 6 sch. 80", en: "Carbon steel, NPS 6 sch. 80 pipe" },
     epaisseur_mm: 11, joint: { fr: "Bout à bout (tuyau)", en: "Butt joint (pipe)" }, duree_min: 180,
     description: {

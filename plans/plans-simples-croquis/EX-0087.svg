@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" font-family="Arial, Helvetica, sans-serif">
+  <title>EX-0087 – Croquis des vues à partir d'une vue isométrique</title>
+  <defs>
+    <pattern id="hachure" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="hachure2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="quadrille" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0,0 L0,5 M0,0 L5,0" stroke="#777" stroke-width="0.6"/>
+    </pattern>
+    <marker id="fl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="fs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="pt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="420" height="297" fill="#fff"/>
+  <rect x="8" y="8" width="404" height="281" fill="none" stroke="#111" stroke-width="1.2"/>
+  <text x="20" y="30" font-size="12" font-weight="bold">PROJECTION ORTHOGONALE – 3e dièdre (non à l'échelle)</text>
+
+  <polygon points="40,205 149.4,205 149.4,189.4 55.6,189.4 55.6,134.7 40,134.7" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="40" y="56" width="109.4" height="54.7" fill="#f4f4f4" stroke="#111" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <text x="94.7" y="91.3" font-size="24" text-anchor="middle" font-weight="bold">?</text>
+  <rect x="173.4" y="134.7" width="54.7" height="70.3" fill="#f4f4f4" stroke="#111" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <text x="200.7" y="177.8" font-size="24" text-anchor="middle" font-weight="bold">?</text>
+  <line x1="104.1" y1="205" x2="104.1" y2="189.4" stroke="#111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <line x1="116.6" y1="205" x2="116.6" y2="189.4" stroke="#111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <line x1="110.3" y1="210" x2="110.3" y2="184.4" stroke="#111" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+  <text x="94.7" y="217" font-size="8" text-anchor="middle">FACE</text>
+  <text x="155.4" y="86.3" font-size="8">DESSUS</text>
+  <text x="200.7" y="217" font-size="8" text-anchor="middle">DROITE</text>
+  <polygon points="295,109.8 325.5,92.2 325.5,57 295,74.6" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="286.3,69.6 295,74.6 325.5,57 316.8,52" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="295,109.8 347.2,139.9 377.7,122.4 325.5,92.2" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="347.2,150 377.7,132.4 377.7,122.4 347.2,139.9" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="286.3,114.8 347.2,150 347.2,139.9 295,109.8 295,74.6 286.3,69.6" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="344.2,120.6 345,120 345.5,119.3 345.6,118.6 345.5,117.9 345,117.2 344.2,116.6 343.2,116.1 342,115.8 340.7,115.7 339.4,115.8 338.2,116.1 337.2,116.6 336.4,117.2 335.9,117.9 335.8,118.6 335.9,119.3 336.4,120 337.2,120.6 338.2,121.1 339.4,121.3 340.7,121.4 342,121.3 343.2,121.1" fill="#fff" stroke="#111" stroke-width="1" stroke-linejoin="round"/>
+  <text x="332" y="164" font-size="8" text-anchor="middle">VUE ISOMÉTRIQUE</text>
+
+  <!-- Notes -->
+  <text x="20" y="226" font-size="9">• Équerre 140 × 70 × 90, ép. 20, trou Ø16</text>
+  <text x="20" y="239" font-size="9">• Trou à 90 mm du dos</text>
+  <text x="20" y="252" font-size="9">• Q : croquis des vues de dessus et de droite</text>
+
+  <!-- Cartouche -->
+  <g font-size="9">
+    <rect x="230" y="236" width="182" height="53" fill="#fff" stroke="#111"/>
+    <line x1="230" y1="254" x2="412" y2="254" stroke="#111"/>
+    <line x1="230" y1="271" x2="412" y2="271" stroke="#111"/>
+    <text x="236" y="249" font-weight="bold">EX-0087 · Croquis des vues</text>
+    <text x="236" y="266">Outils : Règle d'acier, Crayon et papier</text>
+    <text x="236" y="284">Cotes : mm [po] · Niveau : 3/4</text>
+  </g>
+</svg>

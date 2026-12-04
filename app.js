@@ -150,6 +150,7 @@
       const infos = [
         ["fiche.categories", cats.join(" · ")],
         ["fiche.procedes", (e.procedes || []).join(", ")],
+        ["fiche.outils", (e.outils || []).map(t).join(", ")],
         ["fiche.position", t(e.position)],
         ["fiche.materiau", t(e.materiau)],
         ["fiche.epaisseur", e.epaisseur_mm ? Unites.double(e.epaisseur_mm) : null],
@@ -168,7 +169,7 @@
         el("p", { class: "fiche-description" }, t(e.description)),
         el("div", { class: "fiche-colonnes" },
           el("dl", { class: "fiche-infos" },
-            el("dt", {}, tr("ex.niveau.filtre")), el("dd", {}, `${e.difficulte}/10`),
+            el("dt", {}, tr("ex.niveau.filtre")), el("dd", {}, `${e.difficulte}/4 – ${tr(`niv.${e.difficulte}`)}`),
             infos.map(([cle, v]) => [el("dt", {}, tr(cle)), el("dd", {}, v)])
           ),
           el("div", {},
@@ -256,10 +257,10 @@
       );
 
       const nbNiv = (n) => this.filtrer(this.filtreCat, n).length;
-      const niveaux = Array.from({ length: 10 }, (_, i) => String(i + 1));
+      const niveaux = ["1", "2", "3", "4"];
       $("#filtre-niveau").replaceChildren(
         el("option", { value: "tous", selected: this.filtreNiv === "tous" }, `${tr("ex.niveau.tous")} (${nbNiv("tous")})`),
-        ...niveaux.map((n) => el("option", { value: n, selected: n === this.filtreNiv }, `${tr("ex.niveau.option", { n })} (${nbNiv(n)})`))
+        ...niveaux.map((n) => el("option", { value: n, selected: n === this.filtreNiv }, `${tr("ex.niveau.option", { n, nom: tr(`niv.${n}`) })} (${nbNiv(n)})`))
       );
 
       const nbProg = (p) => this.filtrer(this.filtreCat, this.filtreNiv, p).length;
@@ -296,11 +297,13 @@
         catPrincipale ? el("p", { class: "carte-cat" }, t(catPrincipale.nom)) : null,
         el("div", { class: "niveau", title: tr("ex.niveau.aide", { n: e.difficulte }) },
           el("span", {}, tr("ex.niveau", { n: e.difficulte })),
-          el("div", { class: "niveau-barre" }, el("span", { style: `width:${e.difficulte * 10}%` }))
+          el("div", { class: "niveau-barre" }, el("span", { style: `width:${e.difficulte * 25}%` })),
+          el("span", { class: "niveau-nom" }, tr(`niv.${e.difficulte}`))
         ),
         el("p", {}, t(e.description)),
         el("ul", { class: "etiquettes" },
           (e.procedes || []).map((p) => el("li", { class: "proc" }, p)),
+          (e.outils || []).slice(0, 3).map((o) => el("li", { class: "outil" }, t(o))),
           e.epaisseur_mm ? el("li", {}, Unites.double(e.epaisseur_mm)) : null,
           e.joint ? el("li", {}, t(e.joint)) : null,
           e.duree_min ? el("li", {}, tr("ex.duree", { n: e.duree_min })) : null

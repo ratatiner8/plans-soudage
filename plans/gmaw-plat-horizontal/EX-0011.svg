@@ -4,11 +4,20 @@
     <pattern id="hachure" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
     </pattern>
+    <pattern id="hachure2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="quadrille" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0,0 L0,5 M0,0 L5,0" stroke="#777" stroke-width="0.6"/>
+    </pattern>
     <marker id="fl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
     </marker>
     <marker id="fs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="pt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#111"/>
     </marker>
   </defs>
   <rect width="420" height="297" fill="#fff"/>
@@ -26,9 +35,9 @@
   <line x1="116.3" y1="187" x2="303.8" y2="187" stroke="#111" stroke-width="0.8" marker-start="url(#fl)" marker-end="url(#fl)"/>
   <text x="210" y="200" font-size="11" text-anchor="middle">150 [5 7/8 po]</text>
   <line x1="104.3" y1="48" x2="104.3" y2="173" stroke="#111" stroke-width="0.8" marker-start="url(#fl)" marker-end="url(#fl)"/>
-  <text x="100.25" y="114.5" font-size="10" text-anchor="end">100 [3 15/16 po]</text>
+  <text x="100.3" y="114.5" font-size="10" text-anchor="end">100 [3 15/16 po]</text>
   <line x1="313.8" y1="73" x2="313.8" y2="91.8" stroke="#111" stroke-width="0.8" marker-start="url(#fl)" marker-end="url(#fl)"/>
-  <text x="318.75" y="86.375" font-size="10">esp. 15 [9/16 po]</text>
+  <text x="318.8" y="86.4" font-size="10">esp. 15 [9/16 po]</text>
 
   <!-- Notes -->
   <text x="20" y="226" font-size="9">• Plaque : 150 × 100 × 10 mm [≈ 6 × 4 × 3/8 po]</text>
@@ -36,11 +45,11 @@
 
   <!-- Cartouche -->
   <g font-size="9">
-    <rect x="230" y="236" width="182" height="53" fill="none" stroke="#111"/>
+    <rect x="230" y="236" width="182" height="53" fill="#fff" stroke="#111"/>
     <line x1="230" y1="254" x2="412" y2="254" stroke="#111"/>
     <line x1="230" y1="271" x2="412" y2="271" stroke="#111"/>
     <text x="236" y="249" font-weight="bold">EX-0011 · Cordons sur plaque</text>
     <text x="236" y="266">Procédé : GMAW · Position : À plat</text>
-    <text x="236" y="284">Cotes : mm [po] · Difficulté : 1/10</text>
+    <text x="236" y="284">Cotes : mm [po] · Niveau : 1/4</text>
   </g>
 </svg>

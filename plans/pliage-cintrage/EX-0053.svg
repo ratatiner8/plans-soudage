@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" font-family="Arial, Helvetica, sans-serif">
+  <title>EX-0053 – Tube cintré à 90° : longueur de coupe</title>
+  <defs>
+    <pattern id="hachure" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="hachure2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="quadrille" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0,0 L0,5 M0,0 L5,0" stroke="#777" stroke-width="0.6"/>
+    </pattern>
+    <marker id="fl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="fs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="pt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="420" height="297" fill="#fff"/>
+  <rect x="8" y="8" width="404" height="281" fill="none" stroke="#111" stroke-width="1.2"/>
+  <text x="20" y="30" font-size="12" font-weight="bold">TUBE CINTRÉ – AXE (non à l'échelle)</text>
+
+  <path d="M167.5,66 L167.5,134 A34,34 0 0 0 201.5,168 L252.5,168" fill="none" stroke="#111" stroke-width="11.4" stroke-linejoin="round"/>
+  <path d="M167.5,66 L167.5,134 A34,34 0 0 0 201.5,168 L252.5,168" fill="none" stroke="#fff" stroke-width="8.8" stroke-linejoin="round"/>
+  <path d="M167.5,66 L167.5,134 A34,34 0 0 0 201.5,168 L252.5,168" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+  <line x1="167.5" y1="66" x2="167.5" y2="168" stroke="#111" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <line x1="167.5" y1="168" x2="252.5" y2="168" stroke="#111" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <line x1="165.5" y1="66" x2="134.5" y2="66" stroke="#111" stroke-width="0.6"/>
+  <line x1="165.5" y1="168" x2="134.5" y2="168" stroke="#111" stroke-width="0.6"/>
+  <line x1="137.5" y1="66" x2="137.5" y2="168" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="133.5" y="121" font-size="9" text-anchor="end">A = 300 [11 13/16 po]</text>
+  <line x1="167.5" y1="170" x2="167.5" y2="201" stroke="#111" stroke-width="0.6"/>
+  <line x1="252.5" y1="170" x2="252.5" y2="201" stroke="#111" stroke-width="0.6"/>
+  <line x1="167.5" y1="198" x2="252.5" y2="198" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="210" y="209" font-size="9" text-anchor="middle">B = 250 [9 13/16 po]</text>
+  <text x="207.5" y="130" font-size="9">R axe 100 [3 15/16 po] · 90°</text>
+  <text x="20" y="58" font-size="9">Tube Ø ext. 33,4 [1 5/16 po]</text>
+
+  <!-- Notes -->
+  <text x="20" y="226" font-size="9">• Tube Ø33,4 (NPS 1) [1,315 po]</text>
+  <text x="20" y="239" font-size="9">• Cotes jusqu'à l'intersection des axes</text>
+  <text x="20" y="252" font-size="9">• Q : longueur de tube à couper ?</text>
+
+  <!-- Cartouche -->
+  <g font-size="9">
+    <rect x="230" y="236" width="182" height="53" fill="#fff" stroke="#111"/>
+    <line x1="230" y1="254" x2="412" y2="254" stroke="#111"/>
+    <line x1="230" y1="271" x2="412" y2="271" stroke="#111"/>
+    <text x="236" y="249" font-weight="bold">EX-0053 · Tube cintré à 90°</text>
+    <text x="236" y="266">Outils : Cintreuse à tube, Ruban à mesurer</text>
+    <text x="236" y="284">Cotes : mm [po] · Niveau : 3/4</text>
+  </g>
+</svg>
