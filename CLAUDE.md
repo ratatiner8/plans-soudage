@@ -4,6 +4,8 @@ Aide-mémoire interne de Claude. Ce fichier est **public** (dépôt GitHub) : n'
 aucune information personnelle, aucun chemin de l'ordinateur, aucun autre projet.
 Projet autonome : travailler uniquement dans ce dossier.
 
+Dépôt : `ratatiner8/plans-soudage` · Site : https://ratatiner8.github.io/plans-soudage/
+
 ## Règles de travail
 
 - Répondre en français, explications simples, étape par étape (utilisateur débutant).
@@ -12,79 +14,94 @@ Projet autonome : travailler uniquement dans ce dossier.
 - Doit fonctionner **en ouvrant `index.html` directement** (double-clic) ET sur GitHub Pages.
   C'est pourquoi les données sont des fichiers `.js` (`window.XXX = [...]`) et non du JSON
   chargé avec `fetch` (bloqué en `file://`), et pourquoi on n'utilise pas les modules ES.
-- Chemins **toujours relatifs** (`plans/EX-0001.svg`, jamais `/plans/...`) : GitHub Pages
-  sert le site dans un sous-dossier `https://<compte>.github.io/plans-soudage/`.
+- Chemins **toujours relatifs** (`plans/...`, jamais `/plans/...`).
 - `.nojekyll` à la racine : empêche GitHub de traiter le site avec Jekyll.
-- **Bilingue FR / EN** et **mm / pouces** (décision du 2026-12-03).
+- **Langue** : seule l'**interface** est bilingue FR/EN. Les **plans SVG restent en
+  français**, un seul fichier par exercice (décision du 2026-12-03 : pas de plans anglais).
+- **Unités** : aucun bouton mm/po. Chaque exercice est fait **une seule fois** et montre
+  **les deux unités ensemble** : mm d'abord, pouces entre crochets (voir « Cotes »).
+- **Design** : industriel (acier anthracite, jaune de sécurité, rouille). Pas de néon,
+  pas de lueur, pas de dégradé décoratif, coins presque carrés.
 - Données techniques (ampérages, normes) : valeurs indicatives ; ne jamais les présenter
   comme une procédure qualifiée. Avertissement « valider avec la WPS » obligatoire.
 - Git : commit et push seulement quand l'utilisateur le demande. Auteur des commits =
-  adresse « noreply » de GitHub (jamais l'adresse courriel personnelle).
+  `ratatiner8 <364612789+ratatiner8@users.noreply.github.com>` (jamais l'adresse personnelle).
 
 ## Structure
 
 ```
 plans-soudage/
-├── index.html          en-tête (nav + boutons mm/po et FR/EN), 4 <section>, <dialog id="modale">
-├── style.css           thème sombre CAO ; toutes les couleurs dans :root
+├── index.html          en-tête (nav + bouton FR/EN), 3 <section>, <dialog id="modale">, #zone-impression
+├── style.css           thème industriel ; couleurs dans :root ; @media print
 ├── i18n.js             window.I18N : textes de l'interface { fr: {...}, en: {...} }
-├── app.js              Prefs, Etat, utilitaires, Unites, un module par section, navigation
+├── app.js              Prefs, Etat, utilitaires, Unites, Fiche, modules, navigation
 ├── .nojekyll
 ├── CLAUDE.md           ce fichier
 ├── data/
 │   ├── categories.js   window.FAMILLES (5) et window.CATEGORIES (28)
-│   ├── exercices.js    window.EXERCICES   (banque d'exercices)
-│   ├── symboles.js     window.SYMBOLES    (fiches de lecture de symboles)
+│   ├── exercices.js    window.EXERCICES   (banque d'exercices, symboles compris)
 │   ├── parametres.js   window.PARAMETRES  (calculateur)
 │   └── aide_memoire.js window.AIDE_MEMOIRE
-├── plans/              plans d'assemblage SVG : plans/<id exercice>.svg
-└── symboles/           schémas de symboles SVG : symboles/<id symbole>.svg
+└── plans/
+    └── <id-catégorie>/ un dossier par catégorie (28), avec .gitkeep
+        └── EX-0001.svg
 ```
+
+Sections du site : **Exercices**, **Calculateur**, **Aide-mémoire**. (La section
+Symboles a été supprimée le 2026-12-03 : les exercices de lecture de symboles sont des
+exercices normaux de la catégorie `plans-simples-croquis`.)
 
 Ordre de chargement dans `index.html` : `i18n.js`, puis `data/*.js`, puis `app.js` (en dernier).
 
 ### app.js
-- `el(tag, attrs, ...enfants)` : création d'éléments **sans innerHTML** (pas d'injection).
+- `el(tag, attrs, ...enfants)` : création d'éléments **sans innerHTML** (tableaux imbriqués acceptés).
 - `tr("cle", {n: 3})` : texte d'interface depuis `i18n.js` ({n} remplacé).
-- `t(valeur)` : texte de données ; `{fr, en}` → langue active (repli sur `fr`) ;
-  une chaîne simple est rendue telle quelle (donc identique dans les 2 langues).
+- `t(valeur)` : texte de données ; `{fr, en}` → langue active (repli sur `fr`).
 - `num(n)` : virgule décimale en FR, point en EN.
-- `Unites` : les données sont **toujours en mm** ; `Unites.epaisseur(mm)` affiche en mm
-  ou en pouces (fraction au 1/16 po près, « ≈ » si arrondi) ; `Unites.lireEnMm(texte)`
+- `Unites.double(mm)` → « 6 mm · ≈ 1/4 po » ; `Unites.fraction(po)` ; `Unites.lire(texte)`
   accepte `6`, `6,5`, `1/4`, `1 1/2`, `0.25`.
-- `Etat = { langue: "fr"|"en", unite: "mm"|"po" }`, mémorisé dans `localStorage`
-  (clés `atelier.langue`, `atelier.unite`). Ordre de priorité : paramètre d'URL
-  (`?lang=en&unite=po`) → mémoire → langue du navigateur.
-- Chaque module : `init()` (événements, une seule fois) et `rendre()` (redessine).
-  `toutRendre()` est rappelé à chaque changement de langue ou d'unité.
-- Ajouter un outil : `<section id="x" class="section" hidden>` dans `index.html`,
-  lien `<a href="#x" data-section="x" data-i18n="nav.x">`, module dans `MODULES`,
-  clés de texte dans `i18n.js` (fr ET en), et si besoin `data/x.js` chargé avant `app.js`.
-- Tri des exercices : `difficulte` croissante, puis `id`. L'ordre du fichier n'importe pas.
-- Filtre : menu déroulant groupé par famille, avec le nombre d'exercices par catégorie.
-  Un exercice apparaît dans **chacune** de ses catégories.
+- `Etat.langue` mémorisée dans `localStorage` (`atelier.langue`) ; `?lang=en` prioritaire.
+- Modules : `init()` (événements, une fois) et `rendre()` (redessine, rappelé au changement de langue).
+- **Navigation par ancre** : `#exercices`, `#calculateur`, `#aide-memoire`, et
+  `#EX-0001` = ouvre la fiche de l'exercice (c'est le **lien partagé**). Fermer la fiche
+  remet `#exercices`.
+- **Filtres** : Catégorie (menu groupé par famille) + Difficulté (1 à 10). Chaque menu
+  affiche le nombre d'exercices selon le choix de l'autre. Un exercice apparaît dans
+  **chacune** de ses catégories. Tri : `difficulte` croissante, puis `id`.
+- **Fiche** (`Fiche`) : plan en grand, description, infos, objectifs, critères, réponse
+  repliable. Boutons : Partager (`navigator.share`, sinon copie du lien), Imprimer
+  (copie dans `#zone-impression`, sans boutons ni réponse, page paysage), Plan seul.
 
 ## Conventions de nommage
 
 | Élément | Format | Exemple |
 |---|---|---|
 | Exercice | `EX-` + 4 chiffres | `EX-0001` |
-| Plan d'un exercice | `plans/<id>.svg` (même id) | `plans/EX-0001.svg` |
-| Plan anglais (facultatif) | `plans/en/<id>.svg` | `plans/en/EX-0001.svg` |
-| Variante de plan (au besoin) | `plans/<id>-<suffixe>.svg` | `plans/EX-0001-vue-dessus.svg` |
-| Symbole | `SYM-` + 3 chiffres | `SYM-001` → `symboles/SYM-001.svg` |
+| Plan | `plans/<catégorie principale>/<id>.svg` | `plans/smaw-plat-horizontal/EX-0001.svg` |
+| Variante de plan (au besoin) | `<id>-<suffixe>.svg`, même dossier | `EX-0001-vue-dessus.svg` |
 | Fiche aide-mémoire | `AM-` + MOT | `AM-POSITIONS` |
 | Catégorie | minuscules-avec-tirets | `smaw-plat-horizontal` |
-| Clé d'interface | `section.element` | `ex.voir_plan` |
+| Clé d'interface | `section.element` | `ex.ouvrir` |
 | Fichiers et dossiers | minuscules, sans espaces ni accents (sauf ids en MAJ) | `aide_memoire.js` |
 
-Les ids sont uniques et **ne sont jamais réutilisés ni renommés** (un exercice retiré
-garde son id réservé ; une catégorie peut changer de nom, jamais d'id).
+Catégorie principale = **première** valeur de `categories` ; c'est elle qui choisit le dossier.
+Les ids sont uniques et **ne sont jamais réutilisés ni renommés** (SYM-001/002 sont
+devenus EX-0004/0005 ; les ids SYM ne servent plus).
 
-## Texte bilingue
+## Cotes et unités (mm + pouces, une seule version)
 
-Partout dans `data/` : `{ fr: "…", en: "…" }`. Termes de référence :
-SMAW / GMAW / GTAW / FCAW (identiques), filet = fillet, chanfrein en V = V-groove,
+- Données : toujours en mm (`epaisseur_mm`).
+- Plans : cote en mm puis pouces entre crochets : `10 [3/8 po]`, `écart. 3 [1/8 po]`.
+  Cartouche : « Cotes : mm [po] ». Dimensions de pièces : `150 × 100 × 10 mm [≈ 6 × 4 × 3/8 po]`
+  (pouces = format commercial le plus proche).
+- Fractions (site et plans) : 1/64 sous 1/8 po, 1/32 de 1/8 à 3/16 po, 1/16 au-dessus.
+  « ≈ » quand la conversion est arrondie. Ex. 2 mm ≈ 5/64, 3 mm ≈ 1/8, 4 mm ≈ 5/32,
+  6 mm ≈ 1/4, 8 mm ≈ 5/16, 10 mm ≈ 3/8, 12 mm ≈ 1/2.
+- Dans un symbole de soudage, la taille reste un seul nombre (comme sur un vrai plan).
+
+## Texte bilingue (interface et données, pas les plans)
+
+`{ fr: "…", en: "…" }`. Termes de référence : filet = fillet, chanfrein en V = V-groove,
 talon = root face, écartement = root opening, surépaisseur = reinforcement,
 caniveau = undercut, semelle / âme = flange / web, plan = drawing, assemblage = fit-up /
 assembly, CC+ = DC+, po = in.
@@ -97,49 +114,44 @@ assembly, CC+ = DC+, po = in.
   gtaw-toutes-positions, alu-gmaw, alu-gtaw, automatise-robotise
 - `assemblage` : assemblages-simples, assemblages-moyens, assemblages-complexes,
   assemblages-structures
-- `plans` : plans-simples-croquis, plans-complexes, calculs, procedures
+- `plans` : plans-simples-croquis (**inclut la lecture de symboles**), plans-complexes,
+  calculs, procedures
 - `faconnage` : coupage-mecanique, coupage-thermique, percage-boulonnage,
   pliage-cintrage, recuperation
 - `metier` : sante-securite, acces-levage, metier-formation, cheminement, integration
-
-```js
-{ id: "smaw-plat-horizontal", famille: "soudage", nom: { fr: "…", en: "…" } }
-```
 
 ## Schéma Exercice (`window.EXERCICES`)
 
 ```js
 {
   id: "EX-0001",                       // obligatoire, unique
-  titre: { fr: "…", en: "…" },
-  categories: ["smaw-plat-horizontal", "assemblages-simples"],  // 1re = principale (affichée)
-  difficulte: 4,                       // entier 1 (débutant) → 10 (épreuve), clé de tri
-  procedes: ["SMAW"],                  // SMAW, GMAW, GTAW, FCAW (+ OAW, SAW, PAC, CAC-A…)
-  position: "1G",                      // 1G–6G, 1F–4F (une seule valeur, non traduite)
+  titre: { fr: "…", en: "…" },         // obligatoire
+  categories: ["smaw-plat-horizontal", "assemblages-simples"],  // obligatoire ; 1re = principale
+  difficulte: 4,                       // obligatoire ; entier 1 → 10, clé de tri
+  description: { fr: "…", en: "…" },   // obligatoire
+  plan: "plans/smaw-plat-horizontal/EX-0001.svg",  // ou null → « Plan à venir »
+  // --- facultatifs (affichés seulement s'ils existent) ---
+  procedes: ["SMAW"],                  // SMAW, GMAW, GTAW, FCAW, OAW, SAW, PAC, CAC-A…
+  position: "1G",                      // 1G–6G, 1F–4F
   materiau: { fr: "…", en: "…" },
-  epaisseur_mm: 10,                    // nombre, TOUJOURS en mm
+  epaisseur_mm: 10,                    // en mm ; le site ajoute les pouces
   joint: { fr: "Bout à bout", en: "Butt joint" },
-  duree_min: 60,                       // facultatif
-  plan: "plans/EX-0001.svg",           // ou { fr: "plans/EX-0001.svg", en: "plans/en/EX-0001.svg" } ou null
-  description: { fr: "…", en: "…" },
-  objectifs: [{ fr: "…", en: "…" }],   // pas encore affiché
-  criteres: [{ fr: "…", en: "…" }]     // critères d'acceptation, pas encore affiché
+  norme: "CSA W59 / AWS A2.4",
+  duree_min: 60,
+  objectifs: [{ fr: "…", en: "…" }],
+  criteres: [{ fr: "…", en: "…" }],    // critères d'acceptation
+  reponse: { fr: "…", en: "…" }        // exercices de lecture : réponse repliable, jamais imprimée
 }
 ```
 
-Échelle de difficulté indicative : 1–2 filet à plat/horizontal sur acier doux ;
-3–4 rainure à plat, multipasse ; 5–6 vertical/plafond ; 7–8 tuyau 2G/5G, alliages ;
-9–10 tuyau 6G, épreuves de qualification.
+Échelle de difficulté indicative : 1–2 filet à plat/horizontal sur acier doux, lecture
+simple ; 3–4 rainure à plat, multipasse ; 5–6 vertical/plafond ; 7–8 tuyau 2G/5G,
+alliages ; 9–10 tuyau 6G, épreuves de qualification.
 
-## Schéma Symbole (`window.SYMBOLES`)
-
-```js
-{ id: "SYM-001", titre: {fr, en}, norme: "CSA W59 / AWS A2.4",
-  image: "symboles/SYM-001.svg", lecture: {fr, en}, points: [{fr, en}] }
-```
-Rappels CSA/AWS : sous la ligne de référence = côté flèche ; au-dessus = autre côté ;
-le triangle de filet a toujours sa jambe verticale à gauche ; taille à gauche du symbole,
-longueur-pas à droite. Vérifier tout nouveau symbole dans la norme avant de le dessiner.
+Rappels symboles CSA W59 / AWS A2.4 : sous la ligne de référence = côté flèche ;
+au-dessus = autre côté ; le triangle de filet a toujours sa jambe verticale à gauche ;
+taille à gauche du symbole, longueur-pas à droite. Vérifier tout nouveau symbole dans
+la norme avant de le dessiner.
 
 ## Schéma Paramètres (`window.PARAMETRES`)
 
@@ -148,6 +160,7 @@ GMAW: { nom: {fr, en}, apport: {fr, en}, polarite: {fr, en},
         plages: [ { max_mm: 3, amp: [90, 140], volt: [17, 19], fil: {fr, en} }, … ] }
 ```
 La première plage dont `max_mm >= épaisseur` est utilisée ; la dernière a `max_mm: 999`.
+Le calculateur a deux champs liés : mm et pouces.
 
 ## Schéma Aide-mémoire (`window.AIDE_MEMOIRE`)
 
@@ -155,27 +168,30 @@ La première plage dont `max_mm >= épaisseur` est utilisée ; la dernière a `m
 { id: "AM-POSITIONS", titre: {fr, en}, lignes: [["1G / 1F", {fr, en}], …] }
 ```
 
-## Gabarit des plans SVG (`plans/`)
+## Gabarit des plans SVG (`plans/<catégorie>/`)
 
 - `viewBox="0 0 420 297"` (proportions A3/A4 paysage), sans `width`/`height` fixes.
 - Fond blanc `<rect width="420" height="297" fill="#fff"/>`, cadre à 8 px, traits `#111`.
-- `<title>` = `EX-xxxx – titre`. Police `Arial, Helvetica, sans-serif`. Cotes en mm.
+- `<title>` = `EX-xxxx – titre`. Police `Arial, Helvetica, sans-serif`. Texte en français.
 - Hachures de coupe : `<pattern id="hachure">` à 45° ; flèches de cote : `<marker id="fl">`.
 - Cartouche en bas à droite (x 230–412, y 236–289) : id + titre, procédé + position,
-  unités + difficulté. Nomenclature à gauche (x 20, lignes courtes, ne pas déborder x 225).
+  « Cotes : mm [po] » + difficulté. Nomenclature à gauche (x 20, ne pas dépasser x 225
+  sous y 236).
 - Aucun script, aucune image externe dans les SVG.
-- Symboles (`symboles/`) : `viewBox="0 0 300 160"`, même style.
+- Exception : EX-0004 et EX-0005 (anciens symboles) ont `viewBox="0 0 300 160"` sans
+  cartouche ; à refaire au gabarit standard lors de la génération.
 
 ## État et prochaines étapes
 
-- **Étape 1 (2026-12-03) – faite** : structure, 4 sections, 3 exercices d'exemple
-  (EX-0003 volontairement sans plan), 2 plans, 2 symboles, calculateur, 3 fiches.
-- **Étape 1b (2026-12-03) – faite** : 28 catégories officielles, bilingue FR/EN,
-  bascule mm/po, liens directs `?lang=&unite=`.
+- **Étape 1 (2026-12-03) – faite** : structure, sections, exemples, calculateur, fiches.
+- **Étape 1b (2026-12-03) – faite** : 28 catégories, interface FR/EN.
+- **Étape 1c (2026-12-03) – faite** : design industriel ; plus de bouton mm/po (cotes
+  doubles) ; filtre de difficulté ; fiche d'exercice avec partage et impression ;
+  liens directs `#EX-xxxx` ; un dossier de plans par catégorie ; section Symboles fusionnée
+  dans `plans-simples-croquis`.
 - À faire ensuite (à valider avec l'utilisateur) :
-  1. Générer la banque d'exercices et les plans SVG par lots (script générateur ?).
-  2. Plans en anglais (`plans/en/`) ou plans bilingues.
-  3. Fiche détaillée d'un exercice (afficher `objectifs`, `criteres`, matériau).
-  4. Schéma interactif du symbole complet (zone `#zone-symbole-interactif`).
-  5. Filtres supplémentaires (procédé, position) et recherche texte.
-  6. Calculateur : plus de matériaux (inox, aluminium).
+  1. Script générateur de plans SVG + fiches (par familles d'exercices paramétrés).
+  2. Refaire EX-0004/0005 au gabarit standard.
+  3. Recherche texte, filtre par procédé/position.
+  4. Calculateur : plus de matériaux (inox, aluminium).
+  5. Simulateur de soudage (proposé, pas encore accepté).

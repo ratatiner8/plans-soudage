@@ -24,7 +24,7 @@
   <line x1="171" y1="170" x2="171" y2="218" stroke="#111" stroke-width="0.6"/>
   <line x1="195" y1="200" x2="195" y2="218" stroke="#111" stroke-width="0.6"/>
   <line x1="171" y1="214" x2="195" y2="214" stroke="#111" stroke-width="0.8" marker-start="url(#fl)" marker-end="url(#fl)"/>
-  <text x="183" y="230" font-size="11" text-anchor="middle">6</text>
+  <text x="183" y="230" font-size="11" text-anchor="middle">6 [1/4 po]</text>
 
   <!-- Symbole de soudage : flèche vers le filet, triangle sous la ligne = côté flèche -->
   <line x1="176" y1="160" x2="110" y2="100" stroke="#111" stroke-width="1" marker-start="url(#fl)"/>
@@ -33,9 +33,9 @@
   <text x="66" y="113" font-size="10" text-anchor="end">6</text>
 
   <!-- Nomenclature -->
-  <text x="20" y="250" font-size="10">• Semelle : 150 × 75 × 6 mm</text>
-  <text x="20" y="264" font-size="10">• Âme : 150 × 50 × 6 mm</text>
-  <text x="20" y="278" font-size="10">• Filet 6 mm, un côté, pleine longueur</text>
+  <text x="20" y="250" font-size="9">• Semelle : 150 × 75 × 6 mm [≈ 6 × 3 × 1/4 po]</text>
+  <text x="20" y="264" font-size="9">• Âme : 150 × 50 × 6 mm [≈ 6 × 2 × 1/4 po]</text>
+  <text x="20" y="278" font-size="9">• Filet 6 mm [1/4 po], un côté, pleine longueur</text>
 
   <!-- Cartouche -->
   <g font-size="9">
@@ -44,6 +44,6 @@
     <line x1="230" y1="271" x2="412" y2="271" stroke="#111"/>
     <text x="236" y="249" font-weight="bold">EX-0002 · Joint en T, filet 6</text>
     <text x="236" y="266">Procédé : GMAW / SMAW · Position : 2F</text>
-    <text x="236" y="284">Unités : mm · Difficulté : 2/10</text>
+    <text x="236" y="284">Cotes : mm [po] · Difficulté : 2/10</text>
   </g>
 </svg>

@@ -26,20 +26,22 @@
   <line x1="212" y1="150" x2="212" y2="172" stroke="#111" stroke-width="0.6"/>
   <line x1="180" y1="168" x2="200" y2="168" stroke="#111" stroke-width="0.8" marker-end="url(#fl)"/>
   <line x1="232" y1="168" x2="212" y2="168" stroke="#111" stroke-width="0.8" marker-end="url(#fl)"/>
-  <text x="206" y="186" font-size="11" text-anchor="middle">écart. 3</text>
+  <text x="206" y="186" font-size="11" text-anchor="middle">écart. 3 [1/8 po]</text>
 
   <!-- Talon 2 mm -->
   <line x1="352" y1="142" x2="372" y2="142" stroke="#111" stroke-width="0.6" stroke-dasharray="3 2"/>
   <line x1="352" y1="150" x2="372" y2="150" stroke="#111" stroke-width="0.6"/>
-  <text x="376" y="149" font-size="10">talon 2</text>
+  <text x="404" y="166" font-size="10" text-anchor="end">talon 2 [5/64 po]</text>
 
   <!-- Épaisseur 10 mm -->
   <line x1="48" y1="110" x2="48" y2="150" stroke="#111" stroke-width="0.8" marker-start="url(#fl)" marker-end="url(#fl)"/>
-  <text x="42" y="134" font-size="11" text-anchor="end">10</text>
+  <text x="42" y="128" font-size="11" text-anchor="end">10</text>
+  <text x="42" y="141" font-size="8" text-anchor="end">[3/8 po]</text>
 
   <!-- Nomenclature -->
-  <text x="20" y="214" font-size="10">• 2 plaques acier doux 150 × 100 × 10 mm, chanfrein 30° chacune.</text>
-  <text x="20" y="228" font-size="10">• Pointage aux extrémités, racine puis remplissage et finition.</text>
+  <text x="20" y="206" font-size="10">• 2 plaques acier doux 150 × 100 × 10 mm [≈ 6 × 4 × 3/8 po]</text>
+  <text x="20" y="220" font-size="10">• Chanfrein 30° chacune (60° au total)</text>
+  <text x="20" y="234" font-size="10">• Pointage, racine, remplissage, finition</text>
 
   <!-- Cartouche -->
   <g font-size="9">
@@ -48,6 +50,6 @@
     <line x1="230" y1="271" x2="412" y2="271" stroke="#111"/>
     <text x="236" y="249" font-weight="bold">EX-0001 · Bout à bout V 60°</text>
     <text x="236" y="266">Procédé : SMAW · Position : 1G</text>
-    <text x="236" y="284">Unités : mm · Difficulté : 4/10</text>
+    <text x="236" y="284">Cotes : mm [po] · Difficulté : 4/10</text>
   </g>
 </svg>

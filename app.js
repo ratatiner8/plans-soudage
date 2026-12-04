@@ -3,29 +3,24 @@
    Organisation : un petit module par section, tous enregistrés dans
    MODULES. Chaque module a :
      init()   → branché une seule fois (événements) ;
-     rendre() → redessine tout ; rappelé à chaque changement de
-                langue (FR/EN) ou d'unité (mm/po).
+     rendre() → redessine tout ; rappelé à chaque changement de langue.
    Pour ajouter un outil : <section id="x"> dans index.html, un lien
    data-section="x" dans la nav, puis un module { init, rendre } ici.
    ================================================================== */
 (function () {
   "use strict";
 
-  /* ---------- Préférences mémorisées (langue, unité) ---------- */
+  /* ---------- Préférence mémorisée (langue) ---------- */
   const Prefs = {
     lire(k, defaut) { try { return localStorage.getItem("atelier." + k) || defaut; } catch (e) { return defaut; } },
     ecrire(k, v) { try { localStorage.setItem("atelier." + k, v); } catch (e) { /* stockage bloqué : sans gravité */ } }
   };
 
   const langueNavigateur = (navigator.language || "fr").toLowerCase().startsWith("en") ? "en" : "fr";
-  const Etat = {
-    langue: Prefs.lire("langue", langueNavigateur),  // "fr" | "en"
-    unite: Prefs.lire("unite", "mm")                  // "mm" | "po"
-  };
-  // Lien direct possible : index.html?lang=en&unite=po (prioritaire sur la mémoire)
-  const params = new URLSearchParams(location.search);
-  if (["fr", "en"].includes(params.get("lang"))) Etat.langue = params.get("lang");
-  if (["mm", "po"].includes(params.get("unite"))) Etat.unite = params.get("unite");
+  const Etat = { langue: Prefs.lire("langue", langueNavigateur) };  // "fr" | "en"
+  // Lien direct possible : index.html?lang=en (prioritaire sur la mémoire)
+  const paramLangue = new URLSearchParams(location.search).get("lang");
+  if (["fr", "en"].includes(paramLangue)) Etat.langue = paramLangue;
 
   /* ---------- Utilitaires ---------- */
   const $ = (sel, racine = document) => racine.querySelector(sel);
@@ -38,8 +33,8 @@
       if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
       else n.setAttribute(k, v === true ? "" : v);
     }
-    for (const e of enfants.flat()) {
-      if (e == null) continue;
+    for (const e of enfants.flat(Infinity)) {
+      if (e == null || e === false) continue;
       n.append(e instanceof Node ? e : document.createTextNode(String(e)));
     }
     return n;
@@ -60,106 +55,205 @@
   // Nombre avec la décimale de la langue (virgule en FR, point en EN)
   const num = (n) => (Etat.langue === "fr" ? String(n).replace(".", ",") : String(n));
 
-  /* ---------- Unités (les données sont toujours en mm) ---------- */
+  /* ---------- Unités : données en mm, affichage mm + pouces ensemble ---------- */
   const Unites = {
     MM_PAR_PO: 25.4,
     pgcd(a, b) { return b ? this.pgcd(b, a % b) : a; },
 
-    // 6 → "≈ 1/4" ; 25.4 → "1" ; arrondi au 1/16 po le plus proche
+    // Pouces → fraction d'atelier : 1/64 sous 1/8 po, 1/32 jusqu'à 3/16 po,
+    // 1/16 au-dessus (6 mm → « ≈ 1/4 », 4 mm → « ≈ 5/32 », 2 mm → « ≈ 5/64 »). « ≈ » si arrondi.
     fraction(po) {
-      const seiziemes = Math.round(po * 16);
-      if (seiziemes === 0) return num(po.toFixed(3));
-      const entier = Math.floor(seiziemes / 16), reste = seiziemes % 16;
+      const base = po < 0.125 ? 64 : po < 0.1875 ? 32 : 16;
+      const n = Math.round(po * base);
+      if (n === 0) return num(po.toFixed(3));
+      const entier = Math.floor(n / base), reste = n % base;
       let s = entier ? String(entier) : "";
-      if (reste) { const g = this.pgcd(reste, 16); s += (s ? " " : "") + `${reste / g}/${16 / g}`; }
-      return (Math.abs(seiziemes / 16 - po) > 0.002 ? "≈ " : "") + s;
+      if (reste) { const g = this.pgcd(reste, base); s += (s ? " " : "") + `${reste / g}/${base / g}`; }
+      return (Math.abs(n / base - po) > 0.002 ? "≈ " : "") + s;
     },
 
-    // Affiche une épaisseur stockée en mm, dans l'unité choisie
-    epaisseur(mm) {
-      return Etat.unite === "po"
-        ? `${this.fraction(mm / this.MM_PAR_PO)} ${tr("unite.po")}`
-        : `${num(mm)} ${tr("unite.mm")}`;
-    },
+    // 6 → « 6 mm · 1/4 po »
+    double(mm) { return `${num(mm)} mm · ${this.fraction(mm / this.MM_PAR_PO)} ${tr("unite.po")}`; },
 
-    // Lit une saisie (« 6 », « 6,5 », « 1/4 », « 1 1/2 », « 0.25 ») et renvoie des mm (ou NaN)
-    lireEnMm(texte) {
+    // Lit « 6 », « 6,5 », « 1/4 », « 1 1/2 », « 0.25 » → nombre (ou NaN)
+    lire(texte) {
       const s = String(texte).trim().replace(",", ".");
-      let v;
       const m = s.match(/^(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/);
-      if (m) v = (m[1] ? +m[1] : 0) + (+m[3] ? +m[2] / +m[3] : NaN);
-      else v = /^\d*\.?\d+$/.test(s) ? parseFloat(s) : NaN;
-      return Etat.unite === "po" ? v * this.MM_PAR_PO : v;
+      if (m) return (m[1] ? +m[1] : 0) + (+m[3] ? +m[2] / +m[3] : NaN);
+      return /^\d*\.?\d+$/.test(s) ? parseFloat(s) : NaN;
     }
   };
 
-  /* ---------- Fenêtre modale (plans SVG) ---------- */
-  const Modale = {
+  /* ---------- Fiche d'exercice (fenêtre + partage + impression) ---------- */
+  const Fiche = {
+    courant: null,
     init() {
       this.d = $("#modale");
       $("#modale-fermer").addEventListener("click", () => this.d.close());
-      // Clic sur le fond sombre = fermer
       this.d.addEventListener("click", (e) => { if (e.target === this.d) this.d.close(); });
+      // À la fermeture, l'adresse revient à #exercices (sans recharger)
+      this.d.addEventListener("close", () => {
+        this.courant = null;
+        if (/^#EX-/.test(location.hash)) history.replaceState(null, "", "#exercices");
+      });
+      $("#btn-partager").addEventListener("click", () => this.partager());
+      $("#btn-imprimer").addEventListener("click", () => this.imprimer());
     },
-    rendre() { $("#modale-fermer").setAttribute("aria-label", tr("modale.fermer")); },
-    ouvrir(titre, src) {
-      $("#modale-titre").textContent = titre;
-      const img = $("#modale-image");
-      img.src = src;
-      img.alt = tr("modale.alt", { n: titre });
-      $("#modale-ouvrir").href = src;
-      this.d.showModal();
+    rendre() {
+      $("#modale-fermer").setAttribute("aria-label", tr("fiche.fermer"));
+      if (this.courant && this.d.open) this.remplir(this.courant);
+    },
+    ouvrir(e) {
+      this.courant = e;
+      this.remplir(e);
+      $("#message-partage").hidden = true;
+      if (!this.d.open) this.d.showModal();
+    },
+    remplir(e) {
+      $("#modale-titre").textContent = `${e.id} · ${t(e.titre)}`;
+      const plan = $("#btn-plan-seul");
+      plan.hidden = !e.plan;
+      if (e.plan) plan.href = e.plan;
+      $("#modale-corps").replaceChildren(this.contenu(e, true));
+    },
+
+    // Contenu de la fiche ; avecReponse = false pour l'impression (feuille d'élève)
+    contenu(e, avecReponse) {
+      const cats = (e.categories || []).map((id) => Exercices.cats.get(id)).filter(Boolean).map((c) => t(c.nom));
+      const infos = [
+        ["fiche.categories", cats.join(" · ")],
+        ["fiche.procedes", (e.procedes || []).join(", ")],
+        ["fiche.position", e.position],
+        ["fiche.materiau", t(e.materiau)],
+        ["fiche.epaisseur", e.epaisseur_mm ? Unites.double(e.epaisseur_mm) : null],
+        ["fiche.joint", t(e.joint)],
+        ["fiche.norme", e.norme],
+        ["fiche.duree", e.duree_min ? tr("ex.duree", { n: e.duree_min }) : null]
+      ].filter(([, v]) => v);
+      const liste = (cle, items) => (items && items.length)
+        ? el("div", { class: "fiche-bloc" }, el("h3", {}, tr(cle)), el("ul", {}, items.map((i) => el("li", {}, t(i)))))
+        : null;
+
+      return el("div", { class: "fiche-exercice" },
+        e.plan
+          ? el("figure", { class: "fiche-plan" }, el("img", { src: e.plan, alt: `${tr("fiche.plan")} ${e.id}` }))
+          : el("p", { class: "sans-plan" }, tr("fiche.sans_plan")),
+        el("p", { class: "fiche-description" }, t(e.description)),
+        el("div", { class: "fiche-colonnes" },
+          el("dl", { class: "fiche-infos" },
+            el("dt", {}, tr("ex.niveau.filtre")), el("dd", {}, `${e.difficulte}/10`),
+            infos.map(([cle, v]) => [el("dt", {}, tr(cle)), el("dd", {}, v)])
+          ),
+          el("div", {},
+            liste("fiche.objectifs", e.objectifs),
+            liste("fiche.criteres", e.criteres)
+          )
+        ),
+        avecReponse && e.reponse
+          ? el("details", { class: "fiche-reponse" }, el("summary", {}, tr("fiche.reponse")), el("p", {}, t(e.reponse)))
+          : null
+      );
+    },
+
+    lien(e) { return location.href.split("#")[0] + "#" + e.id; },
+
+    async partager() {
+      const e = this.courant; if (!e) return;
+      const url = this.lien(e), titre = `${e.id} · ${t(e.titre)}`;
+      const msg = $("#message-partage");
+      const dire = (texte) => { msg.textContent = texte; msg.hidden = false; };
+      // 1) Feuille de partage du système (Safari iPhone/iPad/Mac, Android…)
+      if (navigator.share) {
+        try { await navigator.share({ title: titre, text: t(e.description), url }); return; }
+        catch (err) { if (err && err.name === "AbortError") return; }
+      }
+      // 2) Sinon : copie du lien
+      try { await navigator.clipboard.writeText(url); dire(tr("fiche.lien_copie")); }
+      catch (err) { dire(tr("fiche.lien_manuel", { n: url })); }
+    },
+
+    imprimer() {
+      const e = this.courant; if (!e) return;
+      // On imprime une copie propre (sans boutons ni réponse) placée hors de la fenêtre
+      $("#zone-impression").replaceChildren(
+        el("header", { class: "impression-entete" },
+          el("strong", {}, `${e.id} · ${t(e.titre)}`),
+          el("span", {}, "Atelier Soudure")
+        ),
+        this.contenu(e, false),
+        el("footer", { class: "impression-pied" }, this.lien(e))
+      );
+      const img = $("#zone-impression img");
+      const lancer = () => window.print();
+      if (img && !img.complete) { img.addEventListener("load", lancer, { once: true }); img.addEventListener("error", lancer, { once: true }); }
+      else lancer();
     }
   };
 
   /* ---------- Section : Exercices ---------- */
   const Exercices = {
-    filtre: "toutes",
+    filtreCat: "toutes",
+    filtreNiv: "tous",
     init() {
       // Tri automatique : difficulté croissante, puis id
       this.donnees = [...(window.EXERCICES || [])].sort(
         (a, b) => a.difficulte - b.difficulte || a.id.localeCompare(b.id)
       );
       this.cats = new Map((window.CATEGORIES || []).map((c) => [c.id, c]));
-      $("#filtre-categorie").addEventListener("change", (e) => { this.filtre = e.target.value; this.dessinerListe(); });
+      $("#filtre-categorie").addEventListener("change", (e) => { this.filtreCat = e.target.value; this.rendre(); });
+      $("#filtre-niveau").addEventListener("change", (e) => { this.filtreNiv = e.target.value; this.rendre(); });
     },
-    rendre() { this.dessinerFiltre(); this.dessinerListe(); },
+    rendre() { this.dessinerFiltres(); this.dessinerListe(); },
 
-    // Menu déroulant groupé par famille, avec le nombre d'exercices par catégorie
-    dessinerFiltre() {
-      const compte = (id) => this.donnees.filter((e) => e.categories.includes(id)).length;
+    filtrer(cat, niv) {
+      return this.donnees.filter((e) =>
+        (cat === "toutes" || e.categories.includes(cat)) &&
+        (niv === "tous" || e.difficulte === +niv));
+    },
+
+    // Chaque menu affiche le nombre d'exercices selon le choix fait dans l'autre menu
+    dessinerFiltres() {
+      const nbCat = (id) => this.filtrer(id, this.filtreNiv).length;
       const groupes = (window.FAMILLES || []).map((f) =>
         el("optgroup", { label: t(f.nom) },
-          (window.CATEGORIES || []).filter((c) => c.famille === f.id).map((c) => {
-            const n = compte(c.id);
-            return el("option", { value: c.id, selected: c.id === this.filtre }, `${t(c.nom)} (${n})`);
-          })
+          (window.CATEGORIES || []).filter((c) => c.famille === f.id).map((c) =>
+            el("option", { value: c.id, selected: c.id === this.filtreCat }, `${t(c.nom)} (${nbCat(c.id)})`))
         )
       );
       $("#filtre-categorie").replaceChildren(
-        el("option", { value: "toutes", selected: this.filtre === "toutes" }, `${tr("ex.toutes")} (${this.donnees.length})`),
+        el("option", { value: "toutes", selected: this.filtreCat === "toutes" }, `${tr("ex.toutes")} (${nbCat("toutes")})`),
         ...groupes
       );
+
+      const nbNiv = (n) => this.filtrer(this.filtreCat, n).length;
+      const niveaux = Array.from({ length: 10 }, (_, i) => String(i + 1));
+      $("#filtre-niveau").replaceChildren(
+        el("option", { value: "tous", selected: this.filtreNiv === "tous" }, `${tr("ex.niveau.tous")} (${nbNiv("tous")})`),
+        ...niveaux.map((n) => el("option", { value: n, selected: n === this.filtreNiv }, `${tr("ex.niveau.option", { n })} (${nbNiv(n)})`))
+      );
     },
+
     dessinerListe() {
-      const liste = this.filtre === "toutes"
-        ? this.donnees
-        : this.donnees.filter((e) => e.categories.includes(this.filtre));
+      const liste = this.filtrer(this.filtreCat, this.filtreNiv);
       $("#compteur").textContent = tr("ex.compteur", { n: liste.length });
       $("#liste-exercices").replaceChildren(
         ...(liste.length ? liste.map((e) => this.carte(e)) : [el("p", { class: "vide" }, tr("ex.aucun"))])
       );
     },
+
     carte(e) {
-      const titre = t(e.titre);
       const catPrincipale = this.cats.get(e.categories[0]);
-      const planSrc = t(e.plan);
+      const ouvrir = () => { location.hash = e.id; };
       return el("article", { class: "carte" },
+        e.plan
+          ? el("button", { type: "button", class: "carte-vignette", onclick: ouvrir, "aria-label": tr("ex.ouvrir") },
+              el("img", { src: e.plan, alt: "", loading: "lazy", decoding: "async" }))
+          : el("div", { class: "carte-vignette vide-plan" }, tr("ex.plan_a_venir")),
         el("div", { class: "carte-haut" },
           el("span", { class: "carte-id" }, e.id),
-          el("span", { class: "carte-id" }, e.position)
+          e.position ? el("span", { class: "carte-id" }, e.position) : null
         ),
-        el("h3", {}, titre),
+        el("h3", {}, t(e.titre)),
         catPrincipale ? el("p", { class: "carte-cat" }, t(catPrincipale.nom)) : null,
         el("div", { class: "niveau", title: tr("ex.niveau.aide", { n: e.difficulte }) },
           el("span", {}, tr("ex.niveau", { n: e.difficulte })),
@@ -167,45 +261,33 @@
         ),
         el("p", {}, t(e.description)),
         el("ul", { class: "etiquettes" },
-          e.procedes.map((p) => el("li", { class: "proc" }, p)),
-          el("li", {}, Unites.epaisseur(e.epaisseur_mm)),
-          el("li", {}, t(e.joint)),
+          (e.procedes || []).map((p) => el("li", { class: "proc" }, p)),
+          e.epaisseur_mm ? el("li", {}, Unites.double(e.epaisseur_mm)) : null,
+          e.joint ? el("li", {}, t(e.joint)) : null,
           e.duree_min ? el("li", {}, tr("ex.duree", { n: e.duree_min })) : null
         ),
-        el("button", {
-          type: "button", class: "bouton", disabled: !planSrc,
-          onclick: () => Modale.ouvrir(`${e.id} · ${titre}`, planSrc)
-        }, planSrc ? tr("ex.voir_plan") : tr("ex.plan_a_venir"))
+        el("button", { type: "button", class: "bouton", onclick: ouvrir }, tr("ex.ouvrir"))
       );
     }
   };
 
-  /* ---------- Section : Symboles ---------- */
-  const Symboles = {
-    init() {},
-    rendre() {
-      $("#liste-symboles").replaceChildren(...(window.SYMBOLES || []).map((s) =>
-        el("article", { class: "carte" },
-          el("div", { class: "carte-haut" },
-            el("span", { class: "carte-id" }, s.id),
-            el("span", { class: "carte-id" }, s.norme)
-          ),
-          el("h3", {}, t(s.titre)),
-          el("img", { class: "symbole-image", src: t(s.image), alt: tr("sym.alt", { n: t(s.titre) }) }),
-          el("p", {}, t(s.lecture)),
-          el("ul", { class: "points" }, s.points.map((p) => el("li", {}, t(p))))
-        )
-      ));
-    }
-  };
-
-  /* ---------- Section : Calculateur ---------- */
+  /* ---------- Section : Calculateur (mm et pouces liés) ---------- */
   const Calculateur = {
     init() {
       this.sel = $("#calc-procede");
-      this.ep = $("#calc-epaisseur");
+      this.mm = $("#calc-mm");
+      this.po = $("#calc-po");
       this.sel.addEventListener("change", () => this.calculer());
-      this.ep.addEventListener("input", () => this.calculer());
+      this.mm.addEventListener("input", () => {
+        const v = Unites.lire(this.mm.value);
+        this.po.value = v > 0 ? Unites.fraction(v / Unites.MM_PAR_PO).replace("≈ ", "") : "";
+        this.calculer();
+      });
+      this.po.addEventListener("input", () => {
+        const v = Unites.lire(this.po.value);
+        this.mm.value = v > 0 ? num(Math.round(v * Unites.MM_PAR_PO * 10) / 10) : "";
+        this.calculer();
+      });
       $("#form-calcul").addEventListener("submit", (e) => e.preventDefault());
     },
     rendre() {
@@ -213,22 +295,11 @@
       const choix = this.sel.value || Object.keys(P)[0];
       this.sel.replaceChildren(...Object.keys(P).map((k) =>
         el("option", { value: k, selected: k === choix }, t(P[k].nom))));
-      $("#calc-epaisseur-libelle").textContent = tr(Etat.unite === "po" ? "calc.epaisseur.po" : "calc.epaisseur.mm");
       this.calculer();
-    },
-    // Appelé quand on change d'unité : convertit la valeur déjà saisie
-    convertirSaisie(ancienneUnite) {
-      const ancien = Etat.unite; Etat.unite = ancienneUnite;
-      const mm = Unites.lireEnMm(this.ep.value);
-      Etat.unite = ancien;
-      if (!(mm > 0)) return;
-      this.ep.value = Etat.unite === "po"
-        ? Unites.fraction(mm / Unites.MM_PAR_PO).replace("≈ ", "")
-        : num(Math.round(mm * 2) / 2);
     },
     calculer() {
       const proc = (window.PARAMETRES || {})[this.sel.value];
-      const mm = Unites.lireEnMm(this.ep.value);
+      const mm = Unites.lire(this.mm.value);
       const sortie = $("#calc-resultat");
       if (!proc || !(mm > 0)) {
         sortie.replaceChildren(el("p", {}, tr("calc.invalide")));
@@ -260,19 +331,12 @@
     }
   };
 
-  /* ---------- Textes fixes de la page + boutons FR/EN et mm/po ---------- */
+  /* ---------- Textes fixes de la page + bouton FR/EN ---------- */
   const Interface = {
     init() {
       $("#bascule-langue").addEventListener("click", () => {
         Etat.langue = Etat.langue === "fr" ? "en" : "fr";
         Prefs.ecrire("langue", Etat.langue);
-        toutRendre();
-      });
-      $("#bascule-unite").addEventListener("click", () => {
-        const ancienne = Etat.unite;
-        Etat.unite = Etat.unite === "mm" ? "po" : "mm";
-        Prefs.ecrire("unite", Etat.unite);
-        Calculateur.convertirSaisie(ancienne);
         toutRendre();
       });
     },
@@ -285,47 +349,45 @@
       bl.textContent = tr("bascule.langue");
       bl.title = tr("bascule.langue.aide");
       bl.setAttribute("aria-label", tr("bascule.langue.aide"));
-      const bu = $("#bascule-unite");
-      bu.textContent = Etat.unite === "mm" ? "mm → " + tr("unite.po") : tr("unite.po") + " → mm";
-      bu.title = tr("bascule.unite.aide");
-      bu.setAttribute("aria-label", tr("bascule.unite.aide"));
     }
   };
 
-  /* ---------- Navigation par ancre (#exercices, #symboles…) ---------- */
+  /* ---------- Navigation par ancre ----------
+     #exercices, #calculateur, #aide-memoire → section
+     #EX-0001 → section Exercices + fiche de l'exercice (lien partageable) */
   const MODULES = {
     "exercices": Exercices,
-    "symboles": Symboles,
     "calculateur": Calculateur,
     "aide-memoire": AideMemoire
   };
   const DEFAUT = "exercices";
 
-  function afficherSection() {
+  function naviguer() {
     const id = location.hash.slice(1);
-    const cible = MODULES[id] ? id : DEFAUT;
+    const exercice = /^EX-\d+$/.test(id) ? Exercices.donnees.find((e) => e.id === id) : null;
+    const cible = exercice ? "exercices" : (MODULES[id] ? id : DEFAUT);
     for (const s of document.querySelectorAll("main > .section")) s.hidden = s.id !== cible;
     for (const a of document.querySelectorAll(".onglets a")) {
       const actif = a.dataset.section === cible;
       a.classList.toggle("actif", actif);
       if (actif) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     }
-    window.scrollTo(0, 0);
+    if (exercice) Fiche.ouvrir(exercice);
+    else { if (Fiche.d.open) Fiche.d.close(); window.scrollTo(0, 0); }
   }
 
   function toutRendre() {
     Interface.rendre();
-    Modale.rendre();
     for (const m of Object.values(MODULES)) m.rendre();
+    Fiche.rendre();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     Interface.init();
-    Modale.init();
+    Fiche.init();
     for (const m of Object.values(MODULES)) m.init();
-    if (Etat.unite === "po") $("#calc-epaisseur").value = "1/4";
     toutRendre();
-    window.addEventListener("hashchange", afficherSection);
-    afficherSection();
+    window.addEventListener("hashchange", naviguer);
+    naviguer();
   });
 })();
