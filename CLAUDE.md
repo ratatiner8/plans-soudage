@@ -214,6 +214,15 @@ lamage = counterbore, fraisure = countersink, gueule de loup = fish-mouth, po = 
 
 ## État et prochaines étapes
 
+- **2026-12-03 (soir) : TOUS LES EXERCICES ONT ÉTÉ SUPPRIMÉS** à la demande de l'utilisateur
+  (exercices mal placés ou pas faisables : consignes pas assez précises). Le site, le
+  générateur, les modèles et `_calculs.js` sont gardés. Les anciens lots (lot-00 à lot-07,
+  EX-0001 à EX-0121) restent récupérables dans l'historique Git (commit a0d2611), mais
+  **ne pas les remettre** sans accord. Avant de recréer des exercices : demander des
+  consignes précises (contenu exact, catégorie, faisabilité en atelier) et faire valider
+  un petit échantillon d'abord. Les ids reprendront à EX-0001.
+
+
 - **Fait (2026-12-03)** : site complet (exercices, calculateur, aide-mémoire), FR/EN,
   progression, partage, impression ; 121 exercices ; 6 catégories complètes à 20
   (perçage-boulonnage, pliage-cintrage, coupage-mécanique, plans-simples-croquis,
