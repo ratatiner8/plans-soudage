@@ -25,15 +25,15 @@
   <text x="20" y="30" font-size="12" font-weight="bold">COUPE (vue de bout, non à l'échelle)</text>
 
   <polygon points="60,165 360,165 360,189 60,189" fill="url(#hachure2)" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
-  <polygon points="190,50 250,50 250,150 240,150 190,100" fill="url(#hachure)" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="190,64 250,64 250,150 240,150 190,100" fill="url(#hachure)" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
   <line x1="252" y1="150" x2="287" y2="150" stroke="#111" stroke-width="0.6"/>
   <line x1="252" y1="165" x2="287" y2="165" stroke="#111" stroke-width="0.6"/>
   <line x1="284" y1="150" x2="284" y2="165" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
   <text x="288" y="161.5" font-size="9">écart. 3 [1/8 po]</text>
-  <line x1="190" y1="48" x2="190" y2="39" stroke="#111" stroke-width="0.6"/>
-  <line x1="250" y1="48" x2="250" y2="39" stroke="#111" stroke-width="0.6"/>
-  <line x1="190" y1="42" x2="250" y2="42" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
-  <text x="220" y="39" font-size="9" text-anchor="middle">ép. 12 [1/2 po]</text>
+  <line x1="190" y1="62" x2="190" y2="53" stroke="#111" stroke-width="0.6"/>
+  <line x1="250" y1="62" x2="250" y2="53" stroke="#111" stroke-width="0.6"/>
+  <line x1="190" y1="56" x2="250" y2="56" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="220" y="53" font-size="9" text-anchor="middle">ép. 12 [1/2 po]</text>
   <line x1="240" y1="152" x2="240" y2="206" stroke="#111" stroke-width="0.6"/>
   <line x1="250" y1="152" x2="250" y2="206" stroke="#111" stroke-width="0.6"/>
   <line x1="240" y1="203" x2="250" y2="203" stroke="#111" stroke-width="0.7" marker-start="url(#fl)" marker-end="url(#fl)"/>

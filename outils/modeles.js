@@ -99,6 +99,10 @@ const MODELES = {
       ligne(xr + 20, yb + 18, xr, yb + 18, { extra: fleche }),
       texte(cx, yb + 36, `écart. ${cote(m.ecart)}`, { fs: 11, ancre: "middle" })
     ];
+    if (m.support) {
+      p.push(poly([[cx - 45, yb], [cx + 45, yb], [cx + 45, yb + 10], [cx - 45, yb + 10]], { remplir: "url(#hachure2)", ep: 1.2 }));
+      p.push(texte(cx + 50, yb + 9, "latte de support", { fs: 9 }));
+    }
     if (m.angle) {
       p.push(`<path d="M${r(cx - dx * 0.75)},${yh + 8} Q${cx},${yh - 2} ${r(cx + dx * 0.75)},${yh + 8}" fill="none" stroke="#111" stroke-width="0.8"/>`);
       p.push(texte(cx, yh - 12, `${m.angle * 2}°`, { fs: 11, ancre: "middle" }));
@@ -107,7 +111,7 @@ const MODELES = {
         p.push(texte(404, yb + 16, `talon ${cote(m.talon)}`, { ancre: "end" }));
       }
     }
-    const prep = m.angle ? `• Chanfrein ${m.angle}° chacune (${m.angle * 2}° au total)` : "• Bords droits, sans chanfrein";
+    const prep = (m.angle ? `• Chanfrein ${m.angle}° chacune (${m.angle * 2}° au total)` : "• Bords droits, sans chanfrein") + (m.support ? ", avec latte" : "");
     return feuille(e, {
       entete: COUPE, dessin: p.join("\n  "),
       notes: [`• 2 plaques : ${piece([...m.plaques, m.t])}`, prep, ...(m.notes || [])]
@@ -385,9 +389,9 @@ const MODELES = {
       const s = Math.min(5, 70 / m.t), tw = m.t * s, rf = m.talon * s, g = (m.ecart || 0) * s;
       const yF = 165, wx = 190, yb = yF - g, bev = (tw - rf) * Math.tan(rad(m.angle));
       out.push(poly([[60, yF], [360, yF], [360, yF + 24], [60, yF + 24]], { remplir: "url(#hachure2)" }));
-      out.push(poly([[wx, 50], [wx + tw, 50], [wx + tw, yb], [wx + tw - rf, yb], [wx, yb - bev]]));
+      out.push(poly([[wx, 64], [wx + tw, 64], [wx + tw, yb], [wx + tw - rf, yb], [wx, yb - bev]]));
       if (g) out.push(coteV(yb, yF, wx + tw + 34, wx + tw, wx + tw, `écart. ${cote(m.ecart)}`, { gauche: false, fs: 9 }));
-      out.push(coteH(wx, wx + tw, 42, 50, 50, `ép. ${cote(m.t)}`, { dessous: false, fs: 9 }));
+      out.push(coteH(wx, wx + tw, 56, 64, 64, `ép. ${cote(m.t)}`, { dessous: false, fs: 9 }));
       out.push(coteH(wx + tw - rf, wx + tw, yF + 38, yb, yb, `talon ${cote(m.talon)}`, { fs: 9 }));
       out.push(texte(wx - 12, yb - bev / 2, `${m.angle}°`, { ancre: "end" }));
       if (m.largeur) out.push(coteV(yb - bev, yb, wx - 40, wx, wx + tw - rf, m.largeur, { fs: 9 }));

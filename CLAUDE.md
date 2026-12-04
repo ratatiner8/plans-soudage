@@ -99,7 +99,7 @@ donne 1 ou 2 lignes « mm [≈ po] » selon la place.
 Modèles (`outils/modeles.js`) :
 | type | usage / réglages principaux |
 |---|---|
-| `t-filet`, `bout-a-bout`, `recouvrement`, `angle-exterieur`, `cordons` | soudage (lot 01) |
+| `t-filet`, `bout-a-bout` (option `support: true` = latte), `recouvrement`, `angle-exterieur`, `cordons` | soudage |
 | `symbole` | lecture CSA W59 : `cote, taille, tailleAutre, longueur, pas, quinconce, toutAutour, chantier, queue, questions` |
 | `piece` | vue à plat générique : `contours` (points `[x,y,rayon?]`, styles piece/hachure/chute/fin/cache/axe/pliage), `trous` (trou/taraude/fraise/lamage/oblong), `lignes`, `cotes`, `textes`, `tableau`, `bulles`, `zone?`, `entete?` |
 | `debit-barre` | `longueur?, pieces:[{l,n,rep}], trait, profil, totalInconnu?, chuteTexte?` |
@@ -132,8 +132,10 @@ dessinés** : orientation à vérifier dans la norme avant de les ajouter.
 | lot-03 | EX-0041 à 0060 | `pliage-cintrage` (20, complet) |
 | lot-04 | EX-0061 à 0080 | `coupage-mecanique` (20, complet) |
 | lot-05 | EX-0081 à 0093 | `plans-simples-croquis` (complète la catégorie à 20) |
+| lot-06 | EX-0094 à 0106 | `gmaw-plat-horizontal` (complète à 20, dont inox) |
+| lot-07 | EX-0107 à 0121 | `smaw-plat-horizontal` (complète à 20, dont inox E308L) |
 
-Prochain id libre : **EX-0094**. Les anciens niveaux sur 10 ont été convertis :
+Prochain id libre : **EX-0122**. Les anciens niveaux sur 10 ont été convertis :
 1–2 → 1, 3–4 → 2, 5–7 → 3, 8–10 → 4.
 
 ## Conventions de nommage
@@ -213,10 +215,11 @@ lamage = counterbore, fraisure = countersink, gueule de loup = fish-mouth, po = 
 ## État et prochaines étapes
 
 - **Fait (2026-12-03)** : site complet (exercices, calculateur, aide-mémoire), FR/EN,
-  progression, partage, impression ; 93 exercices ; 4 catégories complètes à 20
-  (perçage-boulonnage, pliage-cintrage, coupage-mécanique, plans-simples-croquis).
+  progression, partage, impression ; 121 exercices ; 6 catégories complètes à 20
+  (perçage-boulonnage, pliage-cintrage, coupage-mécanique, plans-simples-croquis,
+  gmaw-plat-horizontal, smaw-plat-horizontal). GTAW : 1 seul exercice (EX-0003, sans plan).
 - À faire (à valider avec l'utilisateur) :
-  1. Compléter les autres catégories à 20 (GMAW/SMAW à plat : à compléter ; puis les autres).
+  1. Compléter les autres catégories à 20 (à choisir avec l'utilisateur).
   2. Simulateur de soudage (accepté, **à faire à la fin**) : 2D, GMAW à plat d'abord.
   3. Calculateur : plus de matériaux (inox, aluminium).
   (Recherche texte : refusée, pas nécessaire.)

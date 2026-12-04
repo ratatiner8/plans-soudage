@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    Source : dossier sources/ (lot-*.js). Pour changer ou ajouter un
    exercice : modifier la source, puis lancer  node outils/generer.js
-   Généré le 2026-12-04 · 93 exercices.
+   Généré le 2026-12-04 · 121 exercices.
    ===================================================================== */
 window.EXERCICES = [
   {
@@ -1436,6 +1436,208 @@ window.EXERCICES = [
     }
   },
   {
+    "id": "EX-0107",
+    "titre": {
+      "fr": "Amorçage de l'arc et reprises – SMAW",
+      "en": "Striking the arc and restarts – SMAW"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 1,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": {
+      "fr": "À plat",
+      "en": "Flat"
+    },
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "duree_min": 30,
+    "plan": "plans/smaw-plat-horizontal/EX-0107.svg",
+    "description": {
+      "fr": "Faire 6 courts cordons de 40 mm : amorcer par grattage (comme une allumette) et par tapotement. À chaque nouveau cordon, reprendre proprement sur le cratère du précédent.",
+      "en": "Make 6 short 40 mm beads: strike the arc by scratching (like a match) and by tapping. On each new bead, restart cleanly on the previous crater."
+    },
+    "objectifs": [
+      {
+        "fr": "Amorcer sans coller l'électrode",
+        "en": "Strike without sticking the electrode"
+      },
+      {
+        "fr": "Reprendre 10 mm devant le cratère et revenir dessus",
+        "en": "Restart 10 mm ahead of the crater and come back over it"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Aucun coup d'arc hors du cordon",
+        "en": "No arc strikes outside the bead"
+      },
+      {
+        "fr": "Reprises sans creux ni bosse",
+        "en": "Restarts without dips or humps"
+      }
+    ]
+  },
+  {
+    "id": "EX-0108",
+    "titre": {
+      "fr": "Cordons oscillés (tissés) sur plaque – SMAW",
+      "en": "Weave beads on plate – SMAW"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 1,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": {
+      "fr": "À plat",
+      "en": "Flat"
+    },
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "duree_min": 40,
+    "plan": "plans/smaw-plat-horizontal/EX-0108.svg",
+    "description": {
+      "fr": "Déposer 3 cordons oscillés d'environ 2 à 3 fois le diamètre de l'électrode de large, en marquant un petit arrêt sur chaque bord.",
+      "en": "Lay 3 weave beads about 2 to 3 times the electrode diameter wide, pausing briefly at each edge."
+    },
+    "objectifs": [
+      {
+        "fr": "Garder une largeur et un pas d'oscillation constants",
+        "en": "Keep a constant width and weave pitch"
+      },
+      {
+        "fr": "S'arrêter sur les bords pour éviter le caniveau",
+        "en": "Pause at the edges to avoid undercut"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Largeur régulière (6 à 10 mm)",
+        "en": "Even width (6 to 10 mm)"
+      },
+      {
+        "fr": "Pas de caniveau sur les bords",
+        "en": "No undercut at the edges"
+      }
+    ]
+  },
+  {
+    "id": "EX-0109",
+    "titre": {
+      "fr": "Joint en T à plat (1F) – SMAW E7018",
+      "en": "Flat T-joint (1F) – SMAW E7018"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 1,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "1F",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 6,
+    "joint": {
+      "fr": "En T",
+      "en": "T-joint"
+    },
+    "duree_min": 30,
+    "plan": "plans/smaw-plat-horizontal/EX-0109.svg",
+    "description": {
+      "fr": "Joint en T incliné à 45° pour souder le filet à plat, une passe de 6 mm avec une électrode E7018 de 3,2 mm.",
+      "en": "T-joint tilted 45° so the fillet is welded flat, one 6 mm pass with a 3.2 mm E7018 electrode."
+    },
+    "objectifs": [
+      {
+        "fr": "Électrode dans la bissectrice, inclinée de 10 à 15°",
+        "en": "Electrode on the bisector, 10–15° drag angle"
+      },
+      {
+        "fr": "Reprises propres après chaque électrode",
+        "en": "Clean restarts after each electrode"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Jambes de 6 mm ± 1 [1/4 po]",
+        "en": "6 mm ± 1 legs [1/4 in]"
+      },
+      {
+        "fr": "Profil plat, laitier facile à enlever",
+        "en": "Flat profile, slag easy to remove"
+      }
+    ]
+  },
+  {
+    "id": "EX-0110",
+    "titre": {
+      "fr": "Recouvrement à plat (1F) – SMAW E7018",
+      "en": "Flat lap joint (1F) – SMAW E7018"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 1,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "1F",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 6,
+    "joint": {
+      "fr": "À recouvrement",
+      "en": "Lap joint"
+    },
+    "duree_min": 30,
+    "plan": "plans/smaw-plat-horizontal/EX-0110.svg",
+    "description": {
+      "fr": "Recouvrement de 25 mm, pièce inclinée pour souder à plat. Filet de 6 mm sur le bord de la plaque du dessus, sans faire fondre l'arête.",
+      "en": "25 mm lap, part tilted to weld flat. 6 mm fillet on the edge of the top plate, without melting the edge away."
+    },
+    "objectifs": [
+      {
+        "fr": "Diriger l'arc surtout vers la plaque du dessous",
+        "en": "Direct the arc mostly at the bottom plate"
+      },
+      {
+        "fr": "Reprises propres après chaque électrode",
+        "en": "Clean restarts after each electrode"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Arête du dessus conservée",
+        "en": "Top edge preserved"
+      },
+      {
+        "fr": "Jambes égales de 6 mm",
+        "en": "Equal 6 mm legs"
+      }
+    ]
+  },
+  {
     "id": "EX-0001",
     "titre": {
       "fr": "Bout à bout – chanfrein en V 60°",
@@ -2801,6 +3003,272 @@ window.EXERCICES = [
     }
   },
   {
+    "id": "EX-0094",
+    "titre": {
+      "fr": "Bout à bout bords droits sur latte 1G – GMAW",
+      "en": "Square-groove butt on backing 1G – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 2,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "1G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 6,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 45,
+    "plan": "plans/gmaw-plat-horizontal/EX-0094.svg",
+    "description": {
+      "fr": "Deux plaques de 6 mm sans chanfrein, écartement de 3 mm, sur une latte de support. Fondre les deux bords et la latte en une ou deux passes.",
+      "en": "Two 6 mm plates without bevel, 3 mm root opening, on a backing strip. Fuse both edges and the backing in one or two passes."
+    },
+    "objectifs": [
+      {
+        "fr": "Bien pointer la latte (pas de jour)",
+        "en": "Tack the backing tight (no gap)"
+      },
+      {
+        "fr": "Viser le centre de l'écartement",
+        "en": "Aim at the center of the gap"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète, racine régulière",
+        "en": "Complete penetration, even root"
+      },
+      {
+        "fr": "Surépaisseur de 3 mm [1/8 po] maximum",
+        "en": "3 mm [1/8 in] maximum reinforcement"
+      },
+      {
+        "fr": "Aucun manque de fusion ni caniveau",
+        "en": "No lack of fusion or undercut"
+      }
+    ]
+  },
+  {
+    "id": "EX-0095",
+    "titre": {
+      "fr": "Filet 2F sur tôle mince 3 mm – contrôle de la chaleur",
+      "en": "2F fillet on 3 mm sheet – heat control"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 2,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "2F",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 3,
+    "joint": {
+      "fr": "En T",
+      "en": "T-joint"
+    },
+    "duree_min": 30,
+    "plan": "plans/gmaw-plat-horizontal/EX-0095.svg",
+    "description": {
+      "fr": "Joint en T en tôle de 3 mm, filet de 3 mm. Régler la machine bas et avancer assez vite pour ne pas percer ni déformer.",
+      "en": "T-joint in 3 mm sheet, 3 mm fillet. Set the machine low and travel fast enough not to burn through or warp the part."
+    },
+    "objectifs": [
+      {
+        "fr": "Régler tension et vitesse de fil pour le mince",
+        "en": "Set voltage and wire speed for thin sheet"
+      },
+      {
+        "fr": "Souder par petits segments si ça chauffe trop",
+        "en": "Weld in short segments if it overheats"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Jambes de 3 mm ± 1",
+        "en": "3 mm ± 1 legs"
+      },
+      {
+        "fr": "Aucun perçage, déformation limitée",
+        "en": "No burn-through, limited distortion"
+      }
+    ]
+  },
+  {
+    "id": "EX-0096",
+    "titre": {
+      "fr": "Joint en T 2F en acier inoxydable – GMAW",
+      "en": "Stainless steel T-joint 2F – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 2,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "2F",
+    "materiau": {
+      "fr": "Acier inoxydable 304",
+      "en": "304 stainless steel"
+    },
+    "epaisseur_mm": 3,
+    "joint": {
+      "fr": "En T",
+      "en": "T-joint"
+    },
+    "duree_min": 40,
+    "plan": "plans/gmaw-plat-horizontal/EX-0096.svg",
+    "description": {
+      "fr": "Premier contact avec l'inox : fil ER308L, gaz 98 % Ar / 2 % CO₂ (ou mélange à l'hélium). Filet de 4 mm sur 3 mm. Outils et brosses réservés à l'inox.",
+      "en": "First contact with stainless: ER308L wire, 98% Ar / 2% CO₂ gas (or a helium mix). 4 mm fillet on 3 mm sheet. Tools and brushes kept for stainless only."
+    },
+    "objectifs": [
+      {
+        "fr": "Éviter la contamination par l'acier au carbone",
+        "en": "Avoid contamination from carbon steel"
+      },
+      {
+        "fr": "Limiter la chaleur (coloration, déformation)",
+        "en": "Limit heat (discoloration, distortion)"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Couleur paille à bleu clair au maximum",
+        "en": "Straw to light blue color at most"
+      },
+      {
+        "fr": "Jambes de 4 mm ± 1",
+        "en": "4 mm ± 1 legs"
+      }
+    ],
+    "reponse": {
+      "fr": "Pourquoi des outils réservés : des particules d'acier au carbone (brosse, meule) sur l'inox rouillent et créent des taches. Une couleur foncée (bleu foncé, gris) veut dire trop de chaleur : la résistance à la corrosion baisse.",
+      "en": "Why dedicated tools: carbon steel particles (brush, grinding disc) on stainless rust and stain it. Dark color (dark blue, grey) means too much heat: corrosion resistance drops."
+    }
+  },
+  {
+    "id": "EX-0111",
+    "titre": {
+      "fr": "Joint d'angle extérieur 6 mm – SMAW",
+      "en": "Outside corner joint 6 mm – SMAW"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 2,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": {
+      "fr": "À plat",
+      "en": "Flat"
+    },
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 6,
+    "joint": {
+      "fr": "D'angle (coin)",
+      "en": "Corner joint"
+    },
+    "duree_min": 45,
+    "plan": "plans/smaw-plat-horizontal/EX-0111.svg",
+    "description": {
+      "fr": "Coin ouvert entre 2 plaques de 6 mm, rempli en 2 passes E7018 : une racine étroite, puis une finition légèrement oscillée.",
+      "en": "Open corner between 2 plates 6 mm thick, filled in 2 E7018 passes: a narrow root, then a slightly weaved cap."
+    },
+    "objectifs": [
+      {
+        "fr": "Fondre les deux arêtes à la racine",
+        "en": "Fuse both edges at the root"
+      },
+      {
+        "fr": "Enlever tout le laitier entre les passes",
+        "en": "Remove all slag between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Coin plein, légèrement bombé",
+        "en": "Full corner, slightly convex"
+      },
+      {
+        "fr": "Pas de caniveau sur les faces",
+        "en": "No undercut on the faces"
+      }
+    ]
+  },
+  {
+    "id": "EX-0112",
+    "titre": {
+      "fr": "Filet 2F multipasse (3 passes) – SMAW",
+      "en": "Multipass 2F fillet (3 passes) – SMAW"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 2,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "2F",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "joint": {
+      "fr": "En T",
+      "en": "T-joint"
+    },
+    "duree_min": 60,
+    "plan": "plans/smaw-plat-horizontal/EX-0112.svg",
+    "description": {
+      "fr": "Filet de 8 mm en 3 passes E7018 : racine, puis une passe sur la semelle et une passe contre l'âme.",
+      "en": "8 mm fillet in 3 E7018 passes: root, then one pass on the flange and one against the web."
+    },
+    "objectifs": [
+      {
+        "fr": "Placer les passes dans le bon ordre",
+        "en": "Place the passes in the right order"
+      },
+      {
+        "fr": "Enlever tout le laitier entre les passes",
+        "en": "Remove all slag between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Jambes de 8 mm ± 1 [5/16 po]",
+        "en": "8 mm ± 1 legs [5/16 in]"
+      },
+      {
+        "fr": "Pas de caniveau sur l'âme",
+        "en": "No undercut on the web"
+      }
+    ]
+  },
+  {
     "id": "EX-0020",
     "titre": {
       "fr": "Bout à bout chanfrein en V 2G – SMAW",
@@ -3975,6 +4443,488 @@ window.EXERCICES = [
     }
   },
   {
+    "id": "EX-0097",
+    "titre": {
+      "fr": "Bout à bout en V 1G sur latte, multipasse – GMAW",
+      "en": "V-groove butt 1G on backing, multipass – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 3,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "1G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 75,
+    "plan": "plans/gmaw-plat-horizontal/EX-0097.svg",
+    "description": {
+      "fr": "Plaques de 10 mm chanfreinées à 30°, sans talon, écartement de 6 mm sur latte. Racine, remplissage et finition.",
+      "en": "10 mm plates bevelled at 30°, no root face, 6 mm root opening on backing. Root, fill and cap passes."
+    },
+    "objectifs": [
+      {
+        "fr": "Planifier l'ordre des passes",
+        "en": "Plan the pass sequence"
+      },
+      {
+        "fr": "Nettoyer à la brosse entre les passes",
+        "en": "Wire-brush between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète, racine régulière",
+        "en": "Complete penetration, even root"
+      },
+      {
+        "fr": "Surépaisseur de 3 mm [1/8 po] maximum",
+        "en": "3 mm [1/8 in] maximum reinforcement"
+      },
+      {
+        "fr": "Aucun manque de fusion ni caniveau",
+        "en": "No lack of fusion or undercut"
+      }
+    ]
+  },
+  {
+    "id": "EX-0098",
+    "titre": {
+      "fr": "Bout à bout en V 2G sur latte – GMAW",
+      "en": "V-groove butt 2G on backing – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 3,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "2G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 90,
+    "plan": "plans/gmaw-plat-horizontal/EX-0098.svg",
+    "description": {
+      "fr": "Même préparation que EX-0097, mais joint horizontal sur plaques verticales. Empiler les passes de bas en haut.",
+      "en": "Same preparation as EX-0097, but a horizontal joint on vertical plates. Stack the passes from bottom to top."
+    },
+    "objectifs": [
+      {
+        "fr": "Chaque passe s'appuie sur la précédente",
+        "en": "Each pass rests on the one below"
+      },
+      {
+        "fr": "Nettoyer à la brosse entre les passes",
+        "en": "Wire-brush between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète, racine régulière",
+        "en": "Complete penetration, even root"
+      },
+      {
+        "fr": "Surépaisseur de 3 mm [1/8 po] maximum",
+        "en": "3 mm [1/8 in] maximum reinforcement"
+      },
+      {
+        "fr": "Pas de coulure au bord supérieur",
+        "en": "No sagging at the top toe"
+      }
+    ]
+  },
+  {
+    "id": "EX-0099",
+    "titre": {
+      "fr": "Bout à bout en V 1G sans latte (racine ouverte) – GMAW",
+      "en": "Open-root V-groove butt 1G – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 3,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "1G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 6,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 60,
+    "plan": "plans/gmaw-plat-horizontal/EX-0099.svg",
+    "description": {
+      "fr": "Plaques de 6 mm chanfreinées à 30°, talon de 1,5 mm, écartement de 2,5 mm, sans latte. La racine doit ressortir régulière à l'envers.",
+      "en": "6 mm plates bevelled at 30°, 1.5 mm root face, 2.5 mm root opening, no backing. The root must show evenly on the back."
+    },
+    "objectifs": [
+      {
+        "fr": "Garder le trou de serrure (keyhole) constant",
+        "en": "Keep a constant keyhole"
+      },
+      {
+        "fr": "Pointer aux extrémités et vérifier l'écartement",
+        "en": "Tack the ends and check the gap"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Racine visible à l'envers sur toute la longueur",
+        "en": "Root visible on the back over the full length"
+      },
+      {
+        "fr": "Pas de perçage ni de concavité de racine",
+        "en": "No burn-through or root concavity"
+      }
+    ]
+  },
+  {
+    "id": "EX-0100",
+    "titre": {
+      "fr": "Filet 2F de 12 mm en 6 passes – GMAW",
+      "en": "12 mm 2F fillet in 6 passes – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 3,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "2F",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 12,
+    "joint": {
+      "fr": "En T",
+      "en": "T-joint"
+    },
+    "duree_min": 75,
+    "plan": "plans/gmaw-plat-horizontal/EX-0100.svg",
+    "description": {
+      "fr": "Gros filet de 12 mm en 3 couches (1 + 2 + 3 passes). Placer chaque passe pour garder des jambes égales et un profil plat.",
+      "en": "Large 12 mm fillet in 3 layers (1 + 2 + 3 passes). Place each pass to keep equal legs and a flat profile."
+    },
+    "objectifs": [
+      {
+        "fr": "Commencer chaque couche par le bas (semelle)",
+        "en": "Start each layer at the bottom (flange)"
+      },
+      {
+        "fr": "Nettoyer à la brosse entre les passes",
+        "en": "Wire-brush between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Jambes de 12 mm ± 1,5",
+        "en": "12 mm ± 1.5 legs"
+      },
+      {
+        "fr": "Passes bien liées, sans creux ni caniveau",
+        "en": "Passes well tied in, no valleys or undercut"
+      }
+    ]
+  },
+  {
+    "id": "EX-0101",
+    "titre": {
+      "fr": "Joint d'angle extérieur plein sur 6 mm – GMAW",
+      "en": "Full outside corner joint on 6 mm – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 3,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": {
+      "fr": "À plat",
+      "en": "Flat"
+    },
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 6,
+    "joint": {
+      "fr": "D'angle (coin)",
+      "en": "Corner joint"
+    },
+    "duree_min": 50,
+    "plan": "plans/gmaw-plat-horizontal/EX-0101.svg",
+    "description": {
+      "fr": "Coin ouvert entre 2 plaques de 6 mm, rempli en 2 passes pour obtenir un angle plein, légèrement bombé, avec pénétration à l'intérieur.",
+      "en": "Open corner between 2 plates 6 mm thick, filled in 2 passes for a full, slightly convex corner with penetration on the inside."
+    },
+    "objectifs": [
+      {
+        "fr": "Garder les arêtes alignées au pointage",
+        "en": "Keep the edges aligned when tacking"
+      },
+      {
+        "fr": "Remplir sans déborder sur les faces",
+        "en": "Fill without spilling onto the faces"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Coin plein, arêtes fondues",
+        "en": "Full corner, edges fused"
+      },
+      {
+        "fr": "Pénétration visible à l'intérieur",
+        "en": "Penetration visible inside"
+      }
+    ]
+  },
+  {
+    "id": "EX-0113",
+    "titre": {
+      "fr": "Bout à bout en V 1G sur latte – SMAW E7018",
+      "en": "V-groove butt 1G on backing – SMAW E7018"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 3,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "1G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 90,
+    "plan": "plans/smaw-plat-horizontal/EX-0113.svg",
+    "description": {
+      "fr": "Plaques de 10 mm chanfreinées à 30°, sans talon, écartement de 6 mm sur latte. Racine E7018 Ø3,2, remplissage et finition.",
+      "en": "10 mm plates bevelled at 30°, no root face, 6 mm root opening on backing. E7018 Ø3.2 root, fill and cap."
+    },
+    "objectifs": [
+      {
+        "fr": "Fondre les deux chanfreins et la latte",
+        "en": "Fuse both bevels and the backing"
+      },
+      {
+        "fr": "Enlever tout le laitier entre les passes",
+        "en": "Remove all slag between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète, racine régulière",
+        "en": "Complete penetration, even root"
+      },
+      {
+        "fr": "Surépaisseur de 3 mm [1/8 po] maximum",
+        "en": "3 mm [1/8 in] maximum reinforcement"
+      },
+      {
+        "fr": "Aucune inclusion de laitier",
+        "en": "No slag inclusions"
+      }
+    ]
+  },
+  {
+    "id": "EX-0114",
+    "titre": {
+      "fr": "Racine ouverte E6010, remplissage E7018 (1G)",
+      "en": "Open root E6010, E7018 fill (1G)"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 3,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "1G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 90,
+    "plan": "plans/smaw-plat-horizontal/EX-0114.svg",
+    "description": {
+      "fr": "Racine ouverte à l'électrode E6010 (cellulosique, pénétrante), puis remplissage et finition à l'E7018. Chanfrein 30°, talon 2, écartement 3.",
+      "en": "Open root with E6010 (cellulosic, penetrating), then fill and cap with E7018. 30° bevel, 2 mm root face, 3 mm opening."
+    },
+    "objectifs": [
+      {
+        "fr": "Garder le trou de serrure avec l'E6010",
+        "en": "Keep the keyhole with the E6010"
+      },
+      {
+        "fr": "Meuler la racine avant la passe chaude",
+        "en": "Grind the root before the hot pass"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète, racine régulière",
+        "en": "Complete penetration, even root"
+      },
+      {
+        "fr": "Surépaisseur de 3 mm [1/8 po] maximum",
+        "en": "3 mm [1/8 in] maximum reinforcement"
+      },
+      {
+        "fr": "Aucune inclusion de laitier",
+        "en": "No slag inclusions"
+      }
+    ],
+    "reponse": {
+      "fr": "L'E6010 (courant DCEP) a un arc très pénétrant et un laitier mince : idéal pour une racine ouverte. L'E7018 (bas hydrogène) donne un métal plus tenace pour le remplissage. On meule la racine pour enlever le laitier piégé et les bosses avant la passe suivante.",
+      "en": "E6010 (DCEP) has a very penetrating arc and thin slag: ideal for an open root. E7018 (low hydrogen) gives tougher weld metal for the fill. Grind the root to remove trapped slag and humps before the next pass."
+    }
+  },
+  {
+    "id": "EX-0115",
+    "titre": {
+      "fr": "Double filet 2F de 10 mm (4 passes par côté) – SMAW",
+      "en": "10 mm double 2F fillet (4 passes per side) – SMAW"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 3,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "2F",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 12,
+    "joint": {
+      "fr": "En T",
+      "en": "T-joint"
+    },
+    "duree_min": 120,
+    "plan": "plans/smaw-plat-horizontal/EX-0115.svg",
+    "description": {
+      "fr": "Filet de 10 mm des deux côtés de l'âme, 4 passes par côté. Alterner les côtés pour garder l'âme d'équerre.",
+      "en": "10 mm fillet on both sides of the web, 4 passes per side. Alternate sides to keep the web square."
+    },
+    "objectifs": [
+      {
+        "fr": "Alterner les côtés",
+        "en": "Alternate sides"
+      },
+      {
+        "fr": "Enlever tout le laitier entre les passes",
+        "en": "Remove all slag between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Jambes de 10 mm ± 1,5",
+        "en": "10 mm ± 1.5 legs"
+      },
+      {
+        "fr": "Âme d'équerre à ± 2°",
+        "en": "Web square within ± 2°"
+      }
+    ]
+  },
+  {
+    "id": "EX-0116",
+    "titre": {
+      "fr": "Bout à bout bords droits soudé des 2 côtés – SMAW",
+      "en": "Square-groove butt welded from both sides – SMAW"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 3,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "1G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 6,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 75,
+    "plan": "plans/smaw-plat-horizontal/EX-0116.svg",
+    "description": {
+      "fr": "Plaques de 6 mm bords droits, écartement de 2 mm. Souder le premier côté, retourner, meuler l'envers jusqu'au métal sain, puis souder le 2e côté.",
+      "en": "6 mm plates, square edges, 2 mm root opening. Weld the first side, flip, grind the back to sound metal, then weld the second side."
+    },
+    "objectifs": [
+      {
+        "fr": "Meuler l'envers (gougeage mécanique) jusqu'au métal sain",
+        "en": "Back-grind to sound metal"
+      },
+      {
+        "fr": "Enlever tout le laitier entre les passes",
+        "en": "Remove all slag between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète, aucun défaut au centre",
+        "en": "Complete penetration, no defect in the middle"
+      },
+      {
+        "fr": "Les deux faces régulières",
+        "en": "Both faces even"
+      }
+    ]
+  },
+  {
     "id": "EX-0003",
     "titre": {
       "fr": "Tuyau 6G – racine et remplissage (exemple, plan à venir)",
@@ -5142,6 +6092,557 @@ window.EXERCICES = [
     "reponse": {
       "fr": "Hors tout : 150 × 80 × 100 mm. Trou Ø18 dans l'aile horizontale, à 100 mm du dos, centré (à 40 mm des bords). Débit : plaque verticale 100 × 80 × 10 (pleine hauteur) et plaque horizontale 140 × 80 × 10 (150 − 10, car elle vient buter contre la plaque verticale).",
       "en": "Overall: 150 × 80 × 100 mm. Ø18 hole in the horizontal leg, 100 mm from the back, centered (40 mm from the edges). Cut list: vertical plate 100 × 80 × 10 (full height) and horizontal plate 140 × 80 × 10 (150 − 10, since it butts against the vertical plate)."
+    }
+  },
+  {
+    "id": "EX-0102",
+    "titre": {
+      "fr": "Bout à bout en V 2G racine ouverte 12 mm – GMAW",
+      "en": "Open-root V-groove butt 2G 12 mm – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 4,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "2G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 12,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 120,
+    "plan": "plans/gmaw-plat-horizontal/EX-0102.svg",
+    "description": {
+      "fr": "Plaques de 12 mm, chanfrein de 30° chacune, talon de 1,5 mm, écartement de 3 mm, sans latte, en position horizontale. Racine complète puis remplissage empilé.",
+      "en": "12 mm plates, 30° bevel each, 1.5 mm root face, 3 mm root opening, no backing, horizontal position. Full root then stacked fill."
+    },
+    "objectifs": [
+      {
+        "fr": "Racine ouverte en 2G sans coulure",
+        "en": "Open root in 2G without sagging"
+      },
+      {
+        "fr": "Planifier l'ordre des passes",
+        "en": "Plan the pass sequence"
+      },
+      {
+        "fr": "Nettoyer à la brosse entre les passes",
+        "en": "Wire-brush between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète, racine régulière",
+        "en": "Complete penetration, even root"
+      },
+      {
+        "fr": "Surépaisseur de 3 mm [1/8 po] maximum",
+        "en": "3 mm [1/8 in] maximum reinforcement"
+      },
+      {
+        "fr": "Aucun manque de fusion ni caniveau",
+        "en": "No lack of fusion or undercut"
+      }
+    ]
+  },
+  {
+    "id": "EX-0103",
+    "titre": {
+      "fr": "Bout à bout inox 1G : coloration et déformation – GMAW",
+      "en": "Stainless butt 1G: discoloration and distortion – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 4,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "1G",
+    "materiau": {
+      "fr": "Acier inoxydable 304",
+      "en": "304 stainless steel"
+    },
+    "epaisseur_mm": 3,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 60,
+    "plan": "plans/gmaw-plat-horizontal/EX-0103.svg",
+    "description": {
+      "fr": "Deux tôles d'inox de 3 mm bords droits, écartement de 1,5 mm. Pénétration complète en une passe, avec le moins de coloration et de déformation possible. Bridage sur gabarit conseillé.",
+      "en": "Two 3 mm stainless sheets, square edges, 1.5 mm root opening. Full penetration in one pass with as little discoloration and distortion as possible. Clamping on a fixture recommended."
+    },
+    "objectifs": [
+      {
+        "fr": "Brider pour limiter la déformation",
+        "en": "Clamp to limit distortion"
+      },
+      {
+        "fr": "Pointer souvent, en alternant",
+        "en": "Tack often, alternating sides"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration régulière, sans oxydation noire à l'envers",
+        "en": "Even penetration, no black oxidation on the back"
+      },
+      {
+        "fr": "Flèche (déformation) < 2 mm sur 150 mm",
+        "en": "Bow (distortion) < 2 mm over 150 mm"
+      }
+    ],
+    "reponse": {
+      "fr": "L'inox se dilate plus que l'acier au carbone et conduit moins bien la chaleur : il se déforme davantage. On bride, on pointe tous les 25 à 40 mm en alternant, on soude vite et on peut protéger l'envers (gaz ou pâte) pour éviter l'oxydation.",
+      "en": "Stainless expands more than carbon steel and conducts heat less: it distorts more. Clamp it, tack every 25 to 40 mm alternating sides, weld fast, and protect the back (gas or paste) to avoid oxidation."
+    }
+  },
+  {
+    "id": "EX-0104",
+    "titre": {
+      "fr": "Cadre en tube carré soudé – contrôle d'équerrage",
+      "en": "Welded square tube frame – squareness check"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 4,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": {
+      "fr": "1F / 2F",
+      "en": "1F / 2F"
+    },
+    "materiau": {
+      "fr": "Tube d'acier",
+      "en": "Steel tube"
+    },
+    "joint": {
+      "fr": "Onglet 45°",
+      "en": "45° miter"
+    },
+    "duree_min": 120,
+    "plan": "plans/gmaw-plat-horizontal/EX-0104.svg",
+    "description": {
+      "fr": "Cadre de 400 × 300 mm hors tout en tube carré 40 × 40 × 3, coins en onglet à 45°, soudés tout autour. Contrôler l'équerrage par les diagonales avant et après le soudage.",
+      "en": "400 × 300 mm overall frame in 40 × 40 × 3 square tube, 45° miter corners, welded all around. Check squareness with the diagonals before and after welding."
+    },
+    "objectifs": [
+      {
+        "fr": "Pointer les 4 coins, vérifier, puis souder en croisant",
+        "en": "Tack all 4 corners, check, then weld in a crossing order"
+      },
+      {
+        "fr": "Contrôler les diagonales",
+        "en": "Check the diagonals"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Diagonales égales à ± 2 mm",
+        "en": "Diagonals equal within ± 2 mm"
+      },
+      {
+        "fr": "Cadre plat (gauche < 2 mm)",
+        "en": "Frame flat (twist < 2 mm)"
+      }
+    ],
+    "reponse": {
+      "fr": "Diagonale théorique = √(400² + 300²) = 500 mm (triangle 3-4-5). Si les 2 diagonales sont égales, le cadre est d'équerre. Souder les coins en diagonale (1, 3, 2, 4) pour équilibrer le retrait.",
+      "en": "Theoretical diagonal = √(400² + 300²) = 500 mm (a 3-4-5 triangle). If both diagonals are equal, the frame is square. Weld the corners diagonally (1, 3, 2, 4) to balance shrinkage."
+    }
+  },
+  {
+    "id": "EX-0105",
+    "titre": {
+      "fr": "Joint en T à pleine pénétration (biseau 45°) 2F – GMAW",
+      "en": "Full-penetration T-joint (45° bevel) 2F – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 4,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "2F",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 12,
+    "joint": {
+      "fr": "En T",
+      "en": "T-joint"
+    },
+    "duree_min": 120,
+    "plan": "plans/gmaw-plat-horizontal/EX-0105.svg",
+    "description": {
+      "fr": "Âme de 12 mm biseautée à 45°, talon de 2 mm, écartement de 3 mm. Souder le côté biseauté en pleine pénétration, puis un filet de renfort de 6 mm de l'autre côté.",
+      "en": "12 mm web bevelled at 45°, 2 mm root face, 3 mm root opening. Weld the bevelled side to full penetration, then a 6 mm reinforcing fillet on the other side."
+    },
+    "objectifs": [
+      {
+        "fr": "Pénétrer jusqu'à l'autre face de l'âme",
+        "en": "Penetrate through to the other face of the web"
+      },
+      {
+        "fr": "Nettoyer à la brosse entre les passes",
+        "en": "Wire-brush between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète (vérifiée par coupe macro)",
+        "en": "Complete penetration (checked by macro etch)"
+      },
+      {
+        "fr": "Filet de renfort de 6 mm ± 1",
+        "en": "6 mm ± 1 reinforcing fillet"
+      }
+    ]
+  },
+  {
+    "id": "EX-0106",
+    "titre": {
+      "fr": "Éprouvette d'essai de pliage guidé – GMAW",
+      "en": "Guided bend test coupon – GMAW"
+    },
+    "categories": [
+      "gmaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 4,
+    "procedes": [
+      "GMAW"
+    ],
+    "position": "1G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 150,
+    "plan": "plans/gmaw-plat-horizontal/EX-0106.svg",
+    "description": {
+      "fr": "Souder une plaque d'épreuve en V sur latte, puis y couper des éprouvettes de pliage (endroit et envers). Après pliage, aucune ouverture de plus de 3 mm [1/8 po] ne doit apparaître.",
+      "en": "Weld a V-groove test plate on backing, then cut bend specimens from it (face and root). After bending, no opening larger than 3 mm [1/8 in] may appear."
+    },
+    "objectifs": [
+      {
+        "fr": "Souder une plaque d'épreuve complète",
+        "en": "Weld a complete test plate"
+      },
+      {
+        "fr": "Comprendre ce que l'essai révèle",
+        "en": "Understand what the test reveals"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Aucune ouverture > 3 mm sur la face pliée",
+        "en": "No opening > 3 mm on the bent surface"
+      },
+      {
+        "fr": "Latte et surépaisseurs enlevées avant pliage",
+        "en": "Backing and reinforcement removed before bending"
+      }
+    ],
+    "reponse": {
+      "fr": "Le pliage étire la soudure : un manque de fusion, une inclusion de laitier ou une porosité s'ouvre et devient visible. L'éprouvette « endroit » vérifie la finition et le dessus ; l'éprouvette « envers » vérifie la racine. On meule la latte et la surépaisseur à ras avant de plier.",
+      "en": "Bending stretches the weld: lack of fusion, slag inclusions or porosity open up and become visible. The face bend checks the cap and top; the root bend checks the root. Grind off the backing and reinforcement flush before bending."
+    }
+  },
+  {
+    "id": "EX-0117",
+    "titre": {
+      "fr": "Épreuve type : V 2G sur latte – SMAW",
+      "en": "Typical test: V-groove 2G on backing – SMAW"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 4,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "2G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 150,
+    "plan": "plans/smaw-plat-horizontal/EX-0117.svg",
+    "description": {
+      "fr": "Plaque d'épreuve de type qualification : 10 mm, chanfrein 30°, écartement 6 mm sur latte, position horizontale, E7018. Préparer comme pour un essai de pliage.",
+      "en": "Qualification-style test plate: 10 mm, 30° bevel, 6 mm opening on backing, horizontal position, E7018. Prepare it as for a bend test."
+    },
+    "objectifs": [
+      {
+        "fr": "Empiler les passes de bas en haut",
+        "en": "Stack passes from bottom to top"
+      },
+      {
+        "fr": "Enlever tout le laitier entre les passes",
+        "en": "Remove all slag between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète, racine régulière",
+        "en": "Complete penetration, even root"
+      },
+      {
+        "fr": "Surépaisseur de 3 mm [1/8 po] maximum",
+        "en": "3 mm [1/8 in] maximum reinforcement"
+      },
+      {
+        "fr": "Aucune inclusion de laitier",
+        "en": "No slag inclusions"
+      },
+      {
+        "fr": "Essai de pliage sans ouverture > 3 mm",
+        "en": "Bend test with no opening > 3 mm"
+      }
+    ]
+  },
+  {
+    "id": "EX-0118",
+    "titre": {
+      "fr": "V 2G racine ouverte E6010 / E7018",
+      "en": "Open-root V-groove 2G E6010 / E7018"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 4,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "2G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 150,
+    "plan": "plans/smaw-plat-horizontal/EX-0118.svg",
+    "description": {
+      "fr": "Racine ouverte E6010 en position horizontale, puis passe chaude, remplissage et finition à l'E7018. Chanfrein 30°, talon 2, écartement 3.",
+      "en": "E6010 open root in the horizontal position, then hot pass, fill and cap with E7018. 30° bevel, 2 mm root face, 3 mm opening."
+    },
+    "objectifs": [
+      {
+        "fr": "Racine régulière sans coulure en 2G",
+        "en": "Even root without sagging in 2G"
+      },
+      {
+        "fr": "Enlever tout le laitier entre les passes",
+        "en": "Remove all slag between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète, racine régulière",
+        "en": "Complete penetration, even root"
+      },
+      {
+        "fr": "Surépaisseur de 3 mm [1/8 po] maximum",
+        "en": "3 mm [1/8 in] maximum reinforcement"
+      },
+      {
+        "fr": "Aucune inclusion de laitier",
+        "en": "No slag inclusions"
+      }
+    ]
+  },
+  {
+    "id": "EX-0119",
+    "titre": {
+      "fr": "Joint en T inox 2F – SMAW E308L-16",
+      "en": "Stainless T-joint 2F – SMAW E308L-16"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 4,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "2F",
+    "materiau": {
+      "fr": "Acier inoxydable 304",
+      "en": "304 stainless steel"
+    },
+    "epaisseur_mm": 6,
+    "joint": {
+      "fr": "En T",
+      "en": "T-joint"
+    },
+    "duree_min": 60,
+    "plan": "plans/smaw-plat-horizontal/EX-0119.svg",
+    "description": {
+      "fr": "Filet de 5 mm sur inox 304 de 6 mm avec électrode E308L-16 (courant DCEP ou AC). Arc court, électrodes gardées au sec, outils réservés à l'inox.",
+      "en": "5 mm fillet on 6 mm 304 stainless with E308L-16 electrode (DCEP or AC). Short arc, electrodes kept dry, tools kept for stainless only."
+    },
+    "objectifs": [
+      {
+        "fr": "Arc court et vitesse régulière",
+        "en": "Short arc and steady travel"
+      },
+      {
+        "fr": "Limiter l'apport de chaleur",
+        "en": "Limit heat input"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Jambes de 5 mm ± 1",
+        "en": "5 mm ± 1 legs"
+      },
+      {
+        "fr": "Laitier enlevé, coloration limitée",
+        "en": "Slag removed, limited discoloration"
+      }
+    ],
+    "reponse": {
+      "fr": "« E308L-16 » : E = électrode, 308 = composition du métal déposé (pour l'inox 304), L = bas carbone (meilleure résistance à la corrosion), -16 = enrobage rutile au potassium, utilisable en AC ou DCEP.",
+      "en": "\"E308L-16\": E = electrode, 308 = deposited metal composition (for 304 stainless), L = low carbon (better corrosion resistance), -16 = potassium rutile coating, usable on AC or DCEP."
+    }
+  },
+  {
+    "id": "EX-0120",
+    "titre": {
+      "fr": "Préparation en X sur 20 mm et gougeage à l'envers – SMAW",
+      "en": "Double-V on 20 mm with back-gouging – SMAW"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 4,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": "1G",
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 20,
+    "joint": {
+      "fr": "Bout à bout",
+      "en": "Butt joint"
+    },
+    "duree_min": 180,
+    "plan": "plans/smaw-plat-horizontal/EX-0120.svg",
+    "description": {
+      "fr": "Plaques de 20 mm préparées en X (30° de chaque côté, talon 2). Souder un côté, retourner, meuler l'envers jusqu'au métal sain, puis souder l'autre côté en alternant pour limiter la déformation.",
+      "en": "20 mm plates prepared as a double V (30° each side, 2 mm root face). Weld one side, flip, grind the back to sound metal, then weld the other side, alternating to limit distortion."
+    },
+    "objectifs": [
+      {
+        "fr": "Alterner les côtés pour équilibrer le retrait",
+        "en": "Alternate sides to balance shrinkage"
+      },
+      {
+        "fr": "Enlever tout le laitier entre les passes",
+        "en": "Remove all slag between passes"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Pénétration complète, plaques planes à ± 2 mm",
+        "en": "Complete penetration, plates flat within ± 2 mm"
+      },
+      {
+        "fr": "Aucune inclusion au centre",
+        "en": "No inclusions in the middle"
+      }
+    ]
+  },
+  {
+    "id": "EX-0121",
+    "titre": {
+      "fr": "Support soudé en 3 pièces : séquence et déformation – SMAW",
+      "en": "3-piece welded bracket: sequence and distortion – SMAW"
+    },
+    "categories": [
+      "smaw-plat-horizontal",
+      "assemblages-simples"
+    ],
+    "difficulte": 4,
+    "procedes": [
+      "SMAW"
+    ],
+    "position": {
+      "fr": "1F / 2F",
+      "en": "1F / 2F"
+    },
+    "materiau": {
+      "fr": "Acier doux (A36 / 44W)",
+      "en": "Mild steel (A36 / 44W)"
+    },
+    "epaisseur_mm": 10,
+    "duree_min": 180,
+    "plan": "plans/smaw-plat-horizontal/EX-0121.svg",
+    "description": {
+      "fr": "Assembler le support (semelle, plaque verticale, 2 goussets) en filets de 6 mm. Proposer l'ordre de pointage et de soudage pour garder la plaque verticale d'équerre.",
+      "en": "Assemble the bracket (base, vertical plate, 2 gussets) with 6 mm fillets. Propose the tacking and welding order to keep the vertical plate square."
+    },
+    "objectifs": [
+      {
+        "fr": "Pointer, contrôler l'équerrage, puis souder",
+        "en": "Tack, check squareness, then weld"
+      },
+      {
+        "fr": "Équilibrer les soudures de chaque côté",
+        "en": "Balance the welds on each side"
+      }
+    ],
+    "criteres": [
+      {
+        "fr": "Plaque verticale d'équerre à ± 1°",
+        "en": "Vertical plate square within ± 1°"
+      },
+      {
+        "fr": "Filets de 6 mm réguliers",
+        "en": "Even 6 mm fillets"
+      }
+    ],
+    "reponse": {
+      "fr": "Ordre conseillé : pointer la plaque verticale sur la semelle (2 côtés), vérifier l'équerre ; pointer les goussets ; souder la plaque verticale en alternant les côtés ; souder les goussets en dernier, chacun de façon symétrique. On peut pré-incliner la plaque verticale de 1 à 2° vers l'extérieur pour compenser le retrait.",
+      "en": "Suggested order: tack the vertical plate to the base (both sides), check square; tack the gussets; weld the vertical plate alternating sides; weld the gussets last, each symmetrically. You can pre-set the vertical plate 1 to 2° outward to compensate for shrinkage."
     }
   }
 ];
