@@ -37,9 +37,14 @@ plans-soudage/
 ├── app.js              Prefs, Etat, utilitaires, Unites, Fiche, modules, navigation
 ├── .nojekyll
 ├── CLAUDE.md           ce fichier
+├── outils/
+│   ├── generer.js      GÉNÉRATEUR : sources/ → plans SVG + data/exercices.js
+│   └── modeles.js      modèles de dessin des plans (un par type d'exercice)
+├── sources/
+│   └── lot-XX.js       SOURCE des exercices (15 par lot), avec « court » et « modele »
 ├── data/
 │   ├── categories.js   window.FAMILLES (5) et window.CATEGORIES (28)
-│   ├── exercices.js    window.EXERCICES   (banque d'exercices, symboles compris)
+│   ├── exercices.js    window.EXERCICES — FICHIER GÉNÉRÉ, ne jamais l'éditer à la main
 │   ├── parametres.js   window.PARAMETRES  (calculateur)
 │   └── aide_memoire.js window.AIDE_MEMOIRE
 └── plans/
@@ -68,9 +73,42 @@ Ordre de chargement dans `index.html` : `i18n.js`, puis `data/*.js`, puis `app.j
 - **Filtres** : Catégorie (menu groupé par famille) + Difficulté (1 à 10). Chaque menu
   affiche le nombre d'exercices selon le choix de l'autre. Un exercice apparaît dans
   **chacune** de ses catégories. Tri : `difficulte` croissante, puis `id`.
+- **Progression** (`Progression`) : statut par exercice « afaire » | « fait » | « reussi »,
+  gardé dans `localStorage` (`atelier.progression`, objet `{ "EX-0001": "reussi" }`) ;
+  boutons dans la fiche (jamais imprimés), pastille sur la carte, 3e filtre « Ma progression ».
 - **Fiche** (`Fiche`) : plan en grand, description, infos, objectifs, critères, réponse
   repliable. Boutons : Partager (`navigator.share`, sinon copie du lien), Imprimer
   (copie dans `#zone-impression`, sans boutons ni réponse, page paysage), Plan seul.
+
+## Générateur (méthode pour ajouter des exercices)
+
+1. Créer ou modifier `sources/lot-XX.js` (lots de **15 exercices**, ids qui se suivent).
+2. Lancer `node outils/generer.js` (Node seul, aucune dépendance).
+3. Le générateur vérifie tout et **refuse d'écrire** s'il trouve une erreur : id en double,
+   catégorie inconnue, texte FR/EN manquant, difficulté hors 1–10, texte trop long pour
+   le cartouche (≤ 172 unités) ou pour les notes (≤ 205 unités, 5 lignes max).
+4. Il dessine `plans/<catégorie principale>/<id>.svg` et réécrit `data/exercices.js`.
+5. Vérifier les plans à l'œil (planche-contact) avant de publier.
+
+Champs propres aux sources : `court` (titre court du cartouche, ~22 caractères) et
+`modele` (`{ type, ...réglages }`). Pas de `plan` : il est calculé. Sans `modele` → plan null.
+
+Modèles (`outils/modeles.js`) :
+| type | réglages |
+|---|---|
+| `t-filet` | `t, filet, cotes: "fleche"\|"deux", semelle:[L,l], ame:[L,h], notes?` |
+| `bout-a-bout` | `t, angle (par pièce, 0 = bords droits), talon, ecart, plaques:[L,l], notes?` |
+| `recouvrement` | `t, filet, recouvrement, plaques:[L,l], notes?` |
+| `angle-exterieur` | `t, plaques:[L,l], notes?` |
+| `cordons` | `plaque:[L,l,t], nb, espacement, longueur, notes?` |
+| `symbole` | `cote: "fleche"\|"autre"\|"deux", taille, longueur?, pas?, toutAutour?, chantier?, queue?, questions:[…]` |
+
+Symboles dessinés (CSA W59) : **filet seulement** + compléments vérifiés (tout autour,
+chantier, queue, longueur-pas). Les symboles de **rainure (V, biseau, J, U…) ne sont pas
+encore dessinés** : orientation à vérifier dans la norme CSA W59 avant de les ajouter.
+
+Lots : `lot-00` = exercices de départ (EX-0001 à 0005) ; `lot-01` = EX-0006 à 0020
+(lecture de symboles, GMAW et SMAW à plat/horizontale).
 
 ## Conventions de nommage
 
@@ -132,11 +170,11 @@ assembly, CC+ = DC+, po = in.
   plan: "plans/smaw-plat-horizontal/EX-0001.svg",  // ou null → « Plan à venir »
   // --- facultatifs (affichés seulement s'ils existent) ---
   procedes: ["SMAW"],                  // SMAW, GMAW, GTAW, FCAW, OAW, SAW, PAC, CAC-A…
-  position: "1G",                      // 1G–6G, 1F–4F
+  position: "1G",                      // 1G–6G, 1F–4F, ou { fr: "À plat", en: "Flat" }
   materiau: { fr: "…", en: "…" },
   epaisseur_mm: 10,                    // en mm ; le site ajoute les pouces
   joint: { fr: "Bout à bout", en: "Butt joint" },
-  norme: "CSA W59 / AWS A2.4",
+  norme: "CSA W59",
   duree_min: 60,
   objectifs: [{ fr: "…", en: "…" }],
   criteres: [{ fr: "…", en: "…" }],    // critères d'acceptation
@@ -148,7 +186,7 @@ assembly, CC+ = DC+, po = in.
 simple ; 3–4 rainure à plat, multipasse ; 5–6 vertical/plafond ; 7–8 tuyau 2G/5G,
 alliages ; 9–10 tuyau 6G, épreuves de qualification.
 
-Rappels symboles CSA W59 / AWS A2.4 : sous la ligne de référence = côté flèche ;
+Norme utilisée : **CSA W59 seulement** (décision du 2026-12-03). Rappels : sous la ligne de référence = côté flèche ;
 au-dessus = autre côté ; le triangle de filet a toujours sa jambe verticale à gauche ;
 taille à gauche du symbole, longueur-pas à droite. Vérifier tout nouveau symbole dans
 la norme avant de le dessiner.
@@ -178,20 +216,21 @@ Le calculateur a deux champs liés : mm et pouces.
   « Cotes : mm [po] » + difficulté. Nomenclature à gauche (x 20, ne pas dépasser x 225
   sous y 236).
 - Aucun script, aucune image externe dans les SVG.
-- Exception : EX-0004 et EX-0005 (anciens symboles) ont `viewBox="0 0 300 160"` sans
-  cartouche ; à refaire au gabarit standard lors de la génération.
 
 ## État et prochaines étapes
 
 - **Étape 1 (2026-12-03) – faite** : structure, sections, exemples, calculateur, fiches.
 - **Étape 1b (2026-12-03) – faite** : 28 catégories, interface FR/EN.
+- **Lot 01 (2026-12-03) – fait** : générateur + 6 modèles ; EX-0001 à 0005 refaits au
+  gabarit ; 15 nouveaux exercices EX-0006 à 0020 ; progression personnelle.
 - **Étape 1c (2026-12-03) – faite** : design industriel ; plus de bouton mm/po (cotes
   doubles) ; filtre de difficulté ; fiche d'exercice avec partage et impression ;
   liens directs `#EX-xxxx` ; un dossier de plans par catégorie ; section Symboles fusionnée
   dans `plans-simples-croquis`.
 - À faire ensuite (à valider avec l'utilisateur) :
-  1. Script générateur de plans SVG + fiches (par familles d'exercices paramétrés).
-  2. Refaire EX-0004/0005 au gabarit standard.
-  3. Recherche texte, filtre par procédé/position.
-  4. Calculateur : plus de matériaux (inox, aluminium).
-  5. Simulateur de soudage (proposé, pas encore accepté).
+  1. Lots suivants (15 par lot) : FCAW, positions verticale/plafond, assemblages moyens,
+     coupage, etc. Nouveaux modèles au besoin (tuyau, croquis, pièce en 3 vues…).
+  2. Simulateur de soudage (accepté le 2026-12-03, après les premiers lots) :
+     2D, un procédé d'abord (GMAW à plat), puis SMAW, GTAW, FCAW.
+  3. Calculateur : plus de matériaux (inox, aluminium).
+  (Recherche texte : refusée par l'utilisateur, pas nécessaire.)

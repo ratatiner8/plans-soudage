@@ -84,6 +84,20 @@
     }
   };
 
+  /* ---------- Progression personnelle (gardée dans ce navigateur seulement) ---------- */
+  const Progression = {
+    STATUTS: ["afaire", "fait", "reussi"],
+    CLE: "atelier.progression",
+    donnees: (() => {
+      try { return JSON.parse(localStorage.getItem("atelier.progression") || "{}") || {}; } catch (e) { return {}; }
+    })(),
+    lire(id) { return this.donnees[id] || "afaire"; },
+    ecrire(id, statut) {
+      if (statut === "afaire") delete this.donnees[id]; else this.donnees[id] = statut;
+      try { localStorage.setItem(this.CLE, JSON.stringify(this.donnees)); } catch (e) { /* stockage bloqué */ }
+    }
+  };
+
   /* ---------- Fiche d'exercice (fenêtre + partage + impression) ---------- */
   const Fiche = {
     courant: null,
@@ -114,7 +128,20 @@
       const plan = $("#btn-plan-seul");
       plan.hidden = !e.plan;
       if (e.plan) plan.href = e.plan;
-      $("#modale-corps").replaceChildren(this.contenu(e, true));
+      $("#modale-corps").replaceChildren(this.statut(e), this.contenu(e, true));
+    },
+
+    // Boutons À faire / Fait / Réussi (pas imprimés)
+    statut(e) {
+      const actuel = Progression.lire(e.id);
+      return el("div", { class: "statut", role: "group", "aria-label": tr("prog.titre") },
+        el("span", { class: "statut-titre" }, tr("prog.titre")),
+        Progression.STATUTS.map((s) => el("button", {
+          type: "button", class: `statut-bouton statut-${s}`, "aria-pressed": String(s === actuel),
+          onclick: () => { Progression.ecrire(e.id, s); this.remplir(e); Exercices.rendre(); }
+        }, tr(`prog.${s}`))),
+        el("small", {}, tr("prog.note"))
+      );
     },
 
     // Contenu de la fiche ; avecReponse = false pour l'impression (feuille d'élève)
@@ -123,7 +150,7 @@
       const infos = [
         ["fiche.categories", cats.join(" · ")],
         ["fiche.procedes", (e.procedes || []).join(", ")],
-        ["fiche.position", e.position],
+        ["fiche.position", t(e.position)],
         ["fiche.materiau", t(e.materiau)],
         ["fiche.epaisseur", e.epaisseur_mm ? Unites.double(e.epaisseur_mm) : null],
         ["fiche.joint", t(e.joint)],
@@ -194,6 +221,7 @@
   const Exercices = {
     filtreCat: "toutes",
     filtreNiv: "tous",
+    filtreProg: "tous",
     init() {
       // Tri automatique : difficulté croissante, puis id
       this.donnees = [...(window.EXERCICES || [])].sort(
@@ -202,13 +230,15 @@
       this.cats = new Map((window.CATEGORIES || []).map((c) => [c.id, c]));
       $("#filtre-categorie").addEventListener("change", (e) => { this.filtreCat = e.target.value; this.rendre(); });
       $("#filtre-niveau").addEventListener("change", (e) => { this.filtreNiv = e.target.value; this.rendre(); });
+      $("#filtre-progression").addEventListener("change", (e) => { this.filtreProg = e.target.value; this.rendre(); });
     },
     rendre() { this.dessinerFiltres(); this.dessinerListe(); },
 
-    filtrer(cat, niv) {
+    filtrer(cat, niv, prog = this.filtreProg) {
       return this.donnees.filter((e) =>
         (cat === "toutes" || e.categories.includes(cat)) &&
-        (niv === "tous" || e.difficulte === +niv));
+        (niv === "tous" || e.difficulte === +niv) &&
+        (prog === "tous" || Progression.lire(e.id) === prog));
     },
 
     // Chaque menu affiche le nombre d'exercices selon le choix fait dans l'autre menu
@@ -231,11 +261,18 @@
         el("option", { value: "tous", selected: this.filtreNiv === "tous" }, `${tr("ex.niveau.tous")} (${nbNiv("tous")})`),
         ...niveaux.map((n) => el("option", { value: n, selected: n === this.filtreNiv }, `${tr("ex.niveau.option", { n })} (${nbNiv(n)})`))
       );
+
+      const nbProg = (p) => this.filtrer(this.filtreCat, this.filtreNiv, p).length;
+      $("#filtre-progression").replaceChildren(
+        ...["tous", ...Progression.STATUTS].map((p) =>
+          el("option", { value: p, selected: p === this.filtreProg }, `${tr(p === "tous" ? "prog.tous" : `prog.${p}`)} (${nbProg(p)})`))
+      );
     },
 
     dessinerListe() {
       const liste = this.filtrer(this.filtreCat, this.filtreNiv);
-      $("#compteur").textContent = tr("ex.compteur", { n: liste.length });
+      const reussis = this.donnees.filter((e) => Progression.lire(e.id) === "reussi").length;
+      $("#compteur").textContent = tr("ex.compteur", { n: liste.length, r: reussis, t: this.donnees.length });
       $("#liste-exercices").replaceChildren(
         ...(liste.length ? liste.map((e) => this.carte(e)) : [el("p", { class: "vide" }, tr("ex.aucun"))])
       );
@@ -244,14 +281,16 @@
     carte(e) {
       const catPrincipale = this.cats.get(e.categories[0]);
       const ouvrir = () => { location.hash = e.id; };
-      return el("article", { class: "carte" },
+      const statut = Progression.lire(e.id);
+      return el("article", { class: `carte carte-${statut}` },
         e.plan
           ? el("button", { type: "button", class: "carte-vignette", onclick: ouvrir, "aria-label": tr("ex.ouvrir") },
               el("img", { src: e.plan, alt: "", loading: "lazy", decoding: "async" }))
           : el("div", { class: "carte-vignette vide-plan" }, tr("ex.plan_a_venir")),
         el("div", { class: "carte-haut" },
           el("span", { class: "carte-id" }, e.id),
-          e.position ? el("span", { class: "carte-id" }, e.position) : null
+          statut !== "afaire" ? el("span", { class: `badge badge-${statut}` }, tr(`prog.${statut}`)) : null,
+          e.position ? el("span", { class: "carte-id" }, t(e.position)) : null
         ),
         el("h3", {}, t(e.titre)),
         catPrincipale ? el("p", { class: "carte-cat" }, t(catPrincipale.nom)) : null,

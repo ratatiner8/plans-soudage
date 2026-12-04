@@ -195,7 +195,7 @@ select:hover, .calc input:hover { border-color: var(--texte-2); }
 }
 .fiche-description { font-size: 1.02rem; margin: 0 0 1rem; }
 .fiche-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem 2rem; }
-.fiche-infos { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .35rem .9rem; font-size: .92rem; }
+.fiche-infos { margin: 0; align-content: start; display: grid; grid-template-columns: max-content 1fr; gap: .35rem .9rem; font-size: .92rem; }
 .fiche-infos dt { font-family: var(--titre); font-weight: 700; text-transform: uppercase; font-size: .8rem; color: var(--jaune); padding-top: .1rem; }
 .fiche-infos dd { margin: 0; color: var(--texte); }
 .fiche-bloc h3 { font-size: .95rem; text-transform: uppercase; color: var(--rouille-clair); margin-bottom: .3rem; }
@@ -232,3 +232,24 @@ select:hover, .calc input:hover { border-color: var(--texte-2); }
   .fiche-bloc h3 { font-size: 10pt; color: #000; margin: 0 0 2pt; text-transform: uppercase; }
   .fiche-bloc ul { color: #000; margin: 0 0 6pt; }
 }
+
+/* ---------- Progression personnelle ---------- */
+.statut {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem;
+  margin: 0 0 1rem; padding: .6rem .8rem; background: var(--panneau-2); border-left: 4px solid var(--jaune);
+}
+.statut-titre { font-family: var(--titre); font-weight: 700; text-transform: uppercase; font-size: .85rem; color: var(--jaune); margin-right: .3rem; }
+.statut small { flex-basis: 100%; color: var(--texte-2); font-size: .75rem; }
+.statut-bouton {
+  font-family: var(--titre); font-weight: 700; font-size: .85rem; text-transform: uppercase; cursor: pointer;
+  color: var(--texte); background: var(--panneau); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .35rem .8rem;
+}
+.statut-bouton:hover { border-color: var(--texte-2); }
+.statut-bouton[aria-pressed="true"] { color: var(--noir); border-color: transparent; }
+.statut-afaire[aria-pressed="true"] { background: var(--texte-2); }
+.statut-fait[aria-pressed="true"] { background: var(--rouille-clair); }
+.statut-reussi[aria-pressed="true"] { background: var(--jaune); }
+.badge { font-family: var(--titre); font-weight: 700; font-size: .72rem; text-transform: uppercase; padding: .05rem .45rem; color: var(--noir); }
+.badge-fait { background: var(--rouille-clair); }
+.badge-reussi { background: var(--jaune); }
+.carte-reussi { border-top-color: var(--jaune); }

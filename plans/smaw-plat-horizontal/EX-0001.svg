@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" font-family="Arial, Helvetica, sans-serif">
-  <title>EX-0001 – Bout à bout, chanfrein en V 60°</title>
+  <title>EX-0001 – Bout à bout – chanfrein en V 60°</title>
   <defs>
     <pattern id="hachure" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
@@ -7,41 +7,34 @@
     <marker id="fl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
     </marker>
+    <marker id="fs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
   </defs>
   <rect width="420" height="297" fill="#fff"/>
   <rect x="8" y="8" width="404" height="281" fill="none" stroke="#111" stroke-width="1.2"/>
+  <text x="20" y="30" font-size="12" font-weight="bold">COUPE (vue de bout, non à l'échelle)</text>
 
-  <text x="20" y="32" font-size="12" font-weight="bold">COUPE A-A  (vue de bout, non à l'échelle)</text>
-
-  <!-- Plaque A et plaque B -->
-  <polygon points="60,110 181.5,110 200,142 200,150 60,150" fill="url(#hachure)" stroke="#111" stroke-width="1.5"/>
-  <polygon points="212,150 212,142 230.5,110 352,110 352,150" fill="url(#hachure)" stroke="#111" stroke-width="1.5"/>
-
-  <!-- Angle 60° -->
-  <path d="M188,118 Q206,108 224,118" fill="none" stroke="#111" stroke-width="0.8"/>
-  <text x="206" y="98" font-size="11" text-anchor="middle">60°</text>
-
-  <!-- Écartement 3 mm -->
-  <line x1="200" y1="150" x2="200" y2="172" stroke="#111" stroke-width="0.6"/>
-  <line x1="212" y1="150" x2="212" y2="172" stroke="#111" stroke-width="0.6"/>
-  <line x1="180" y1="168" x2="200" y2="168" stroke="#111" stroke-width="0.8" marker-end="url(#fl)"/>
-  <line x1="232" y1="168" x2="212" y2="168" stroke="#111" stroke-width="0.8" marker-end="url(#fl)"/>
-  <text x="206" y="186" font-size="11" text-anchor="middle">écart. 3 [1/8 po]</text>
-
-  <!-- Talon 2 mm -->
-  <line x1="352" y1="142" x2="372" y2="142" stroke="#111" stroke-width="0.6" stroke-dasharray="3 2"/>
-  <line x1="352" y1="150" x2="372" y2="150" stroke="#111" stroke-width="0.6"/>
+  <polygon points="60,110 187.8,110 206.3,142 206.3,150 60,150" fill="url(#hachure)" stroke="#111" stroke-width="1.5"/>
+  <polygon points="213.8,150 213.8,142 232.2,110 360,110 360,150" fill="url(#hachure)" stroke="#111" stroke-width="1.5"/>
+  <line x1="48" y1="110" x2="48" y2="150" stroke="#111" stroke-width="0.8" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="42" y="129" font-size="11" text-anchor="end">10</text>
+  <text x="42" y="140" font-size="8" text-anchor="end">[3/8 po]</text>
+  <line x1="206.3" y1="150" x2="206.3" y2="172" stroke="#111" stroke-width="0.6"/>
+  <line x1="213.8" y1="150" x2="213.8" y2="172" stroke="#111" stroke-width="0.6"/>
+  <line x1="186.3" y1="168" x2="206.3" y2="168" stroke="#111" stroke-width="0.8" marker-end="url(#fl)"/>
+  <line x1="233.8" y1="168" x2="213.8" y2="168" stroke="#111" stroke-width="0.8" marker-end="url(#fl)"/>
+  <text x="210" y="186" font-size="11" text-anchor="middle">écart. 3 [1/8 po]</text>
+  <path d="M196.1,118 Q210,108 223.9,118" fill="none" stroke="#111" stroke-width="0.8"/>
+  <text x="210" y="98" font-size="11" text-anchor="middle">60°</text>
+  <line x1="360" y1="142" x2="380" y2="142" stroke="#111" stroke-width="0.6" stroke-dasharray="3 2"/>
+  <line x1="360" y1="150" x2="380" y2="150" stroke="#111" stroke-width="0.6"/>
   <text x="404" y="166" font-size="10" text-anchor="end">talon 2 [5/64 po]</text>
 
-  <!-- Épaisseur 10 mm -->
-  <line x1="48" y1="110" x2="48" y2="150" stroke="#111" stroke-width="0.8" marker-start="url(#fl)" marker-end="url(#fl)"/>
-  <text x="42" y="128" font-size="11" text-anchor="end">10</text>
-  <text x="42" y="141" font-size="8" text-anchor="end">[3/8 po]</text>
-
-  <!-- Nomenclature -->
-  <text x="20" y="206" font-size="10">• 2 plaques acier doux 150 × 100 × 10 mm [≈ 6 × 4 × 3/8 po]</text>
-  <text x="20" y="220" font-size="10">• Chanfrein 30° chacune (60° au total)</text>
-  <text x="20" y="234" font-size="10">• Pointage, racine, remplissage, finition</text>
+  <!-- Notes -->
+  <text x="20" y="226" font-size="9">• 2 plaques : 150 × 100 × 10 mm [≈ 6 × 4 × 3/8 po]</text>
+  <text x="20" y="239" font-size="9">• Chanfrein 30° chacune (60° au total)</text>
+  <text x="20" y="252" font-size="9">• Pointage, racine, remplissage, finition</text>
 
   <!-- Cartouche -->
   <g font-size="9">
